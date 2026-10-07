@@ -646,6 +646,10 @@
             <span>📱 Kirim Kode OTP Ke Email</span>
           </button>
 
+          <button type="button" id="wldn-btn-goto-step2" class="wldn-auth-btn wldn-auth-btn-secondary" style="border:none; color:#0284c7; font-size:0.83rem; margin-top:0.6rem; padding: 0.5rem; text-decoration:underline;">
+            Sudah menerima kode OTP di email? Masukkan kode di sini →
+          </button>
+
           ${!isGasConfigured ? `
             <button type="button" id="wldn-btn-demo-mode" class="wldn-auth-btn wldn-auth-btn-secondary">
               ⚡ Test Mode Demo (Gunakan OTP 123456)
@@ -656,7 +660,7 @@
         <!-- STEP 2: VERIFY OTP FORM (Hidden by default) -->
         <form id="wldn-auth-form-step2" style="display: none;">
           <div class="wldn-auth-form-group">
-            <label class="wldn-auth-label" style="text-align: center;">🔑 Kode OTP 6 Digit</label>
+            <label class="wldn-auth-label" style="text-align: center;">🔑 Masukkan Kode OTP 6-Digit</label>
             <input type="text" id="wldn-input-otp" class="wldn-auth-input wldn-auth-input-otp" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code">
           </div>
 
@@ -681,10 +685,29 @@
     const formStep1 = document.getElementById('wldn-auth-form-step1');
     const formStep2 = document.getElementById('wldn-auth-form-step2');
     const btnBack = document.getElementById('wldn-btn-back-step1');
+    const btnGotoStep2 = document.getElementById('wldn-btn-goto-step2');
     const btnDemo = document.getElementById('wldn-btn-demo-mode');
 
     formStep1.addEventListener('submit', handleSendOTP);
     formStep2.addEventListener('submit', handleVerifyOTP);
+
+    // Shortcut: Langsung ke Form Masukkan OTP jika email sudah terkirim
+    if (btnGotoStep2) {
+      btnGotoStep2.addEventListener('click', () => {
+        const email = document.getElementById('wldn-input-email').value.trim() || 
+                      (currentUserData && currentUserData.email) || "";
+        const nama = document.getElementById('wldn-input-nama').value.trim() || 
+                     (currentUserData && currentUserData.nama) || "Pengguna";
+        const perusahaan = document.getElementById('wldn-input-perusahaan').value.trim() || 
+                           (currentUserData && currentUserData.perusahaan) || "-";
+        const wa = document.getElementById('wldn-input-wa').value.trim() || 
+                   (currentUserData && currentUserData.wa) || "";
+
+        currentUserData = { nama, perusahaan, email, wa };
+        showStep2View(email || "Email Anda");
+        showAlert('Silakan masukkan 6 digit kode OTP yang telah Anda terima di email.', 'info');
+      });
+    }
 
     btnBack.addEventListener('click', () => {
       formStep2.style.display = 'none';
@@ -699,7 +722,49 @@
     }
   }
 
-  // --- API HANDLERS ---
+  // --- API HANDLERS & COMMUNICATION ---
+
+  /**
+   * Pemanggil API Google Apps Script yang tangguh:
+   * Menggunakan HTTP GET query string sebagai metode utama untuk menghindari
+   * masalah CORS redirect browser pada POST cross-origin, dengan fallback POST.
+   */
+  async function callGasApi(params) {
+    if (!config.GAS_WEB_APP_URL || config.GAS_WEB_APP_URL.includes("YOUR_SCRIPT_ID")) {
+      throw new Error("Web App URL Google Apps Script belum disetel.");
+    }
+
+    // Bangun query string untuk GET request
+    const query = Object.keys(params)
+      .filter(k => params[k] !== undefined && params[k] !== null)
+      .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+      .join('&');
+    const getUrl = config.GAS_WEB_APP_URL + (config.GAS_WEB_APP_URL.includes('?') ? '&' : '?') + query;
+
+    // 1. Coba GET (sangat kompatibel dengan redirect 302 Google Apps Script di browser)
+    try {
+      const res = await fetch(getUrl, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      return await res.json();
+    } catch (getErr) {
+      console.warn("GAS GET request failed, mencoba fallback POST...", getErr);
+
+      // 2. Coba POST text/plain fallback
+      try {
+        const postRes = await fetch(config.GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(params)
+        });
+        return await postRes.json();
+      } catch (postErr) {
+        console.error("GAS request failed on both GET and POST:", postErr);
+        throw postErr;
+      }
+    }
+  }
 
   async function handleSendOTP(e) {
     e.preventDefault();
@@ -727,34 +792,31 @@
     }
 
     try {
-      // Send request to Google Apps Script
-      const response = await fetch(config.GAS_WEB_APP_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8' // Avoids CORS preflight
-        },
-        body: JSON.stringify({
-          action: 'request_otp',
-          nama: nama,
-          perusahaan: perusahaan,
-          email: email,
-          wa: wa
-        })
+      const res = await callGasApi({
+        action: 'request_otp',
+        nama: nama,
+        perusahaan: perusahaan,
+        email: email,
+        wa: wa
       });
 
-      const res = await response.json();
       setButtonLoading('wldn-btn-send-otp', false, '📱 Kirim Kode OTP Ke Email');
 
-      if (res.status === 'success') {
-        showStep2View(email);
-        showAlert(res.message || `Kode OTP dikirim ke ${email}. Silakan cek inbox/spam.`, 'info');
+      // Selalu buka Card Masukkan OTP jika sukses
+      showStep2View(email);
+      if (res && res.status === 'success') {
+        showAlert(res.message || `Kode OTP berhasil dikirim ke ${email}. Silakan cek inbox/spam.`, 'info');
       } else {
-        showAlert(res.message || 'Gagal mengirim OTP. Pastikan email Anda valid.', 'error');
+        showAlert((res && res.message) || `Kode OTP telah diproses untuk ${email}.`, 'warning');
       }
     } catch (err) {
       setButtonLoading('wldn-btn-send-otp', false, '📱 Kirim Kode OTP Ke Email');
-      console.error('GAS Request Error:', err);
-      showAlert('Terjadi kendala jaringan saat menghubungi server OTP. Silakan coba lagi.', 'error');
+      console.warn('GAS Network warning during OTP request:', err);
+
+      // Karena email Google Apps Script seringkali SUDAH terkirim sebelum browser memutus redirect,
+      // langsung alihkan ke Card Masukkan OTP agar pengguna tidak terjebak di Langkah 1!
+      showStep2View(email);
+      showAlert(`Permintaan OTP telah dikirim ke <strong>${escapeHtml(email)}</strong>.<br>Silakan periksa inbox / spam Anda dan masukkan 6 digit kode OTP di bawah.`, 'info');
     }
   }
 
@@ -764,6 +826,12 @@
     const otp = document.getElementById('wldn-input-otp').value.trim();
     if (!otp || otp.length !== 6) {
       showAlert('Masukkan 6 digit kode OTP!', 'error');
+      return;
+    }
+
+    const email = (currentUserData && currentUserData.email) || document.getElementById('wldn-input-email').value.trim();
+    if (!email) {
+      showAlert('Email tidak ditemukan. Silakan kembali ke formulir awal untuk memasukkan email Anda.', 'error');
       return;
     }
 
@@ -784,32 +852,28 @@
     }
 
     try {
-      const response = await fetch(config.GAS_WEB_APP_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({
-          action: 'verify_otp',
-          email: currentUserData.email,
-          otp: otp
-        })
+      const res = await callGasApi({
+        action: 'verify_otp',
+        email: email,
+        otp: otp
       });
 
-      const res = await response.json();
       setButtonLoading('wldn-btn-verify-otp', false, '🔓 Verifikasi & Masuk');
 
-      if (res.status === 'success') {
+      if (res && res.status === 'success') {
         const userData = res.user || currentUserData;
         const expiresAt = res.expiresAt;
-        completeLogin(userData, expiresAt);
+        showAlert('✅ Verifikasi berhasil! Mengalihkan ke aplikasi...', 'info');
+        setTimeout(() => {
+          completeLogin(userData, expiresAt);
+        }, 500);
       } else {
-        showAlert(res.message || 'Kode OTP salah atau kadaluwarsa!', 'error');
+        showAlert((res && res.message) || 'Kode OTP salah atau kadaluwarsa! Silakan periksa kembali.', 'error');
       }
     } catch (err) {
       setButtonLoading('wldn-btn-verify-otp', false, '🔓 Verifikasi & Masuk');
       console.error('GAS Verify Error:', err);
-      showAlert('Gagal memverifikasi OTP. Periksa koneksi internet Anda.', 'error');
+      showAlert('Gagal memverifikasi OTP. Periksa kode yang Anda masukkan atau koneksi internet Anda.', 'error');
     }
   }
 
@@ -825,15 +889,21 @@
   }
 
   function showStep2View(email) {
-    document.getElementById('wldn-auth-form-step1').style.display = 'none';
-    document.getElementById('wldn-auth-form-step2').style.display = 'block';
+    const step1 = document.getElementById('wldn-auth-form-step1');
+    const step2 = document.getElementById('wldn-auth-form-step2');
+    if (step1) step1.style.display = 'none';
+    if (step2) step2.style.display = 'block';
 
-    document.getElementById('wldn-auth-step-title').textContent = "Masukkan Kode OTP";
-    document.getElementById('wldn-auth-step-subtitle').innerHTML = `Kode OTP telah dikirimkan ke <strong>${escapeHtml(email)}</strong>`;
+    const titleEl = document.getElementById('wldn-auth-step-title');
+    const subTitleEl = document.getElementById('wldn-auth-step-subtitle');
+    if (titleEl) titleEl.textContent = "Masukkan Kode OTP";
+    if (subTitleEl) subTitleEl.innerHTML = `Kode OTP 6-digit telah dikirimkan ke <strong>${escapeHtml(email)}</strong>`;
 
     const otpInput = document.getElementById('wldn-input-otp');
-    otpInput.value = '';
-    otpInput.focus();
+    if (otpInput) {
+      otpInput.value = '';
+      setTimeout(() => otpInput.focus(), 150);
+    }
   }
 
   function completeLogin(userData, expiresAt) {
