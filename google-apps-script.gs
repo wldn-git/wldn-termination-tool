@@ -204,6 +204,14 @@ function processVerifyOTP(sheet, params) {
 
   var nowMs = new Date().getTime();
 
+  // Cek jika OTP kosong / sudah pernah digunakan
+  if (!storedOtp) {
+    return createJsonResponse({
+      status: 'error',
+      message: 'Belum ada kode OTP aktif atau kode sudah digunakan. Silakan minta kode OTP baru.'
+    });
+  }
+
   // Cek Kesesuaian OTP
   if (storedOtp !== otpEntered) {
     return createJsonResponse({
@@ -213,7 +221,7 @@ function processVerifyOTP(sheet, params) {
   }
 
   // Cek Expiry OTP Input (10 menit)
-  if (nowMs > storedExpiryMs) {
+  if (!storedExpiryMs || isNaN(storedExpiryMs) || nowMs > storedExpiryMs) {
     return createJsonResponse({
       status: 'error',
       message: 'Kode OTP telah kadaluwarsa (berlaku 10 menit). Silakan minta kode OTP baru.'
@@ -224,9 +232,15 @@ function processVerifyOTP(sheet, params) {
   sheet.getRange(rowIndex, 6).setValue('');
   sheet.getRange(rowIndex, 7).setValue('');
   
-  // Update Tgl Last Login
+  // Update Tgl & Jam Last Login (format lengkap dengan jam:menit:detik)
   var loginTime = new Date();
-  sheet.getRange(rowIndex, 8).setValue(loginTime);
+  var lastLoginCell = sheet.getRange(rowIndex, 8);
+  lastLoginCell.setValue(loginTime);
+  try {
+    lastLoginCell.setNumberFormat('dd/MM/yyyy HH:mm:ss');
+  } catch (fmtErr) {
+    /* Kolom bertipe (Google Sheets Table) mengatur format langsung dari tipe kolom */
+  }
 
   // Waktu Kadaluwarsa Sesi Login di Browser = 3 Hari dari sekarang
   var sessionDurationDays = 3;
@@ -291,7 +305,7 @@ function sendOtpEmail(email, nama, perusahaan, otpCode) {
         <span style="font-size: 12px; color: #64748b; margin-top: 8px; display: block;">⏱️ Kode ini berlaku selama <strong>10 Menit</strong></span>
       </div>
 
-      <div style="background-color: #fffbebfb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px;">
+      <div style="background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px;">
         <p style="margin: 0; font-size: 13px; color: #b45309; line-height: 1.5;">
           <strong>ℹ️ Masa Aktif Sesi Login:</strong><br>
           Setelah berhasil verifikasi OTP, login Anda di perangkat ini akan <strong>tetap aktif selama 3 Hari (72 jam)</strong> tanpa perlu meminta OTP ulang.

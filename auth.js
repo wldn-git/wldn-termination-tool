@@ -147,7 +147,7 @@
         animation: wldnSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
-      [data-theme="dark"] .wldn-auth-card {
+      :root:not([data-theme="light"]) .wldn-auth-card {
         background: rgba(15, 23, 42, 0.92);
         border: 1px solid rgba(255, 255, 255, 0.12);
         color: #f8fafc;
@@ -179,7 +179,7 @@
         margin-bottom: 0.75rem;
       }
 
-      [data-theme="dark"] .wldn-auth-logo-badge {
+      :root:not([data-theme="light"]) .wldn-auth-logo-badge {
         color: #38bdf8;
         background: rgba(56, 189, 248, 0.15);
       }
@@ -199,7 +199,7 @@
         line-height: 1.45;
       }
 
-      [data-theme="dark"] .wldn-auth-subtitle {
+      :root:not([data-theme="light"]) .wldn-auth-subtitle {
         color: #94a3b8;
       }
 
@@ -217,7 +217,7 @@
         color: var(--text-main, #1e293b);
       }
 
-      [data-theme="dark"] .wldn-auth-label {
+      :root:not([data-theme="light"]) .wldn-auth-label {
         color: #e2e8f0;
       }
 
@@ -235,7 +235,7 @@
         outline: none;
       }
 
-      [data-theme="dark"] .wldn-auth-input {
+      :root:not([data-theme="light"]) .wldn-auth-input {
         background: rgba(30, 41, 59, 0.7);
         border-color: rgba(51, 65, 85, 0.8);
         color: #f8fafc;
@@ -247,7 +247,7 @@
         box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
       }
 
-      [data-theme="dark"] .wldn-auth-input:focus {
+      :root:not([data-theme="light"]) .wldn-auth-input:focus {
         background: #0f172a;
         border-color: #38bdf8;
         box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
@@ -264,7 +264,7 @@
         color: #0284c7;
       }
 
-      [data-theme="dark"] .wldn-auth-input-otp {
+      :root:not([data-theme="light"]) .wldn-auth-input-otp {
         color: #38bdf8;
       }
 
@@ -284,7 +284,7 @@
         color: #991b1b;
       }
 
-      [data-theme="dark"] .wldn-auth-alert-error {
+      :root:not([data-theme="light"]) .wldn-auth-alert-error {
         background: rgba(127, 29, 29, 0.4);
         border-color: rgba(239, 68, 68, 0.4);
         color: #fca5a5;
@@ -296,19 +296,19 @@
         color: #075985;
       }
 
-      [data-theme="dark"] .wldn-auth-alert-info {
+      :root:not([data-theme="light"]) .wldn-auth-alert-info {
         background: rgba(12, 74, 110, 0.4);
         border-color: rgba(56, 189, 248, 0.4);
         color: #bae6fd;
       }
 
       .wldn-auth-alert-warning {
-        background: #fffbebfb;
+        background: #fffbeb;
         border: 1px solid #fde68a;
         color: #92400e;
       }
 
-      [data-theme="dark"] .wldn-auth-alert-warning {
+      :root:not([data-theme="light"]) .wldn-auth-alert-warning {
         background: rgba(120, 53, 15, 0.4);
         border-color: rgba(245, 158, 11, 0.4);
         color: #fde68a;
@@ -357,7 +357,7 @@
         font-size: 0.85rem;
       }
 
-      [data-theme="dark"] .wldn-auth-btn-secondary {
+      :root:not([data-theme="light"]) .wldn-auth-btn-secondary {
         color: #cbd5e1;
         border-color: rgba(51, 65, 85, 0.8);
       }
@@ -366,7 +366,7 @@
         background: rgba(241, 245, 249, 0.5);
       }
 
-      [data-theme="dark"] .wldn-auth-btn-secondary:hover:not(:disabled) {
+      :root:not([data-theme="light"]) .wldn-auth-btn-secondary:hover:not(:disabled) {
         background: rgba(30, 41, 59, 0.5);
       }
 
@@ -410,7 +410,7 @@
         transition: all 0.2s ease;
       }
 
-      [data-theme="dark"] .wldn-user-badge {
+      :root:not([data-theme="light"]) .wldn-user-badge {
         background: rgba(30, 41, 59, 0.8);
         border-color: rgba(51, 65, 85, 0.8);
         color: #f8fafc;
@@ -445,7 +445,7 @@
         color: var(--text-muted, #64748b);
       }
 
-      [data-theme="dark"] .wldn-user-badge-company {
+      :root:not([data-theme="light"]) .wldn-user-badge-company {
         color: #94a3b8;
       }
 
@@ -694,8 +694,14 @@
     // Shortcut: Langsung ke Form Masukkan OTP jika email sudah terkirim
     if (btnGotoStep2) {
       btnGotoStep2.addEventListener('click', () => {
-        const email = document.getElementById('wldn-input-email').value.trim() || 
+        const emailInput = document.getElementById('wldn-input-email');
+        const email = emailInput.value.trim() || 
                       (currentUserData && currentUserData.email) || "";
+        if (!email) {
+          showAlert('Masukkan alamat email Anda terlebih dahulu sebelum memasukkan kode OTP.', 'error');
+          emailInput.focus();
+          return;
+        }
         const nama = document.getElementById('wldn-input-nama').value.trim() || 
                      (currentUserData && currentUserData.nama) || "Pengguna";
         const perusahaan = document.getElementById('wldn-input-perusahaan').value.trim() || 
@@ -704,7 +710,7 @@
                    (currentUserData && currentUserData.wa) || "";
 
         currentUserData = { nama, perusahaan, email, wa };
-        showStep2View(email || "Email Anda");
+        showStep2View(email);
         showAlert('Silakan masukkan 6 digit kode OTP yang telah Anda terima di email.', 'info');
       });
     }
@@ -802,12 +808,12 @@
 
       setButtonLoading('wldn-btn-send-otp', false, '📱 Kirim Kode OTP Ke Email');
 
-      // Selalu buka Card Masukkan OTP jika sukses
-      showStep2View(email);
+      // Buka Card Masukkan OTP hanya jika sukses; tetap di Step 1 jika server menolak
       if (res && res.status === 'success') {
-        showAlert(res.message || `Kode OTP berhasil dikirim ke ${email}. Silakan cek inbox/spam.`, 'info');
+        showStep2View(email);
+        showAlert(escapeHtml(res.message) || `Kode OTP berhasil dikirim ke <strong>${escapeHtml(email)}</strong>. Silakan cek inbox/spam.`, 'info');
       } else {
-        showAlert((res && res.message) || `Kode OTP telah diproses untuk ${email}.`, 'warning');
+        showAlert(escapeHtml((res && res.message) || 'Gagal mengirim kode OTP. Silakan periksa data Anda.'), 'error');
       }
     } catch (err) {
       setButtonLoading('wldn-btn-send-otp', false, '📱 Kirim Kode OTP Ke Email');
@@ -862,13 +868,13 @@
 
       if (res && res.status === 'success') {
         const userData = res.user || currentUserData;
-        const expiresAt = res.expiresAt;
+        const expiresAt = res.expiresAt || (res.user && res.user.expiresAt);
         showAlert('✅ Verifikasi berhasil! Mengalihkan ke aplikasi...', 'info');
         setTimeout(() => {
           completeLogin(userData, expiresAt);
         }, 500);
       } else {
-        showAlert((res && res.message) || 'Kode OTP salah atau kadaluwarsa! Silakan periksa kembali.', 'error');
+        showAlert(escapeHtml((res && res.message) || 'Kode OTP salah atau kadaluwarsa! Silakan periksa kembali.'), 'error');
       }
     } catch (err) {
       setButtonLoading('wldn-btn-verify-otp', false, '🔓 Verifikasi & Masuk');
@@ -957,7 +963,7 @@
     const badge = document.createElement('div');
     badge.id = 'wldn-user-badge';
 
-    const initials = (session.nama || 'U').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const initials = escapeHtml((session.nama || 'U').trim().split(/\s+/).filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'U');
     const daysLeft = Math.max(1, Math.ceil((session.expiresAt - Date.now()) / (1000 * 60 * 60 * 24)));
 
     // 1. Check if top-badge exists in header (Materi, Evaluasi, Kit Selector)
