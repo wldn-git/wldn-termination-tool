@@ -1007,6 +1007,79 @@
     [data-theme="light"] .top-theme-btn { background: rgba(0, 0, 0, 0.06); border: 1px solid rgba(0, 0, 0, 0.15); color: #1E293B; }
     [data-theme="light"] .top-badge { color: #475569; background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.08); }
 
+    /* Quiz Collapsible & Glossary Grid */
+    .quiz-details {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-details summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .quiz-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .quiz-answer b { color: var(--cyan); }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .glossary-grid { grid-template-columns: 1fr; }
+    }
+
+    .glossary-item {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .glossary-item b {
+      display: block;
+      color: var(--cyan);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    [data-theme="light"] .quiz-details,
+    [data-theme="light"] .glossary-item {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    [data-theme="light"] .quiz-details summary { color: #0F172A; }
+
+    [data-theme="light"] .quiz-answer,
+    [data-theme="light"] .glossary-item {
+      color: #334155;
+    }
+
+    [data-theme="light"] .quiz-answer b,
+    [data-theme="light"] .glossary-item b {
+      color: #0284C7;
+    }
+
   </style>
 </head>
 
@@ -1065,6 +1138,8 @@
           <li class="toc-item"><a href="#bab6">Bab 6: Tugas &amp; Aktivitas OJT</a></li>
           <li class="toc-item"><a href="#bab7">Bab 7: Studi Kasus &amp; Diskusi</a></li>
           <li class="toc-item"><a href="#standards">Referensi Standar Resmi</a></li>
+          <li class="toc-item"><a href="#glosarium">Glosarium Istilah MV</a></li>
+          <li class="toc-item"><a href="#bibliografi">Daftar Pustaka</a></li>
         </ul>
       </nav>
 
@@ -1270,12 +1345,80 @@
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">1.5 Stress Control / Stress Cone pada Terminasi</h3>
-            <p>Saat lapisan grounding/metallic screen dipotong pada terminasi, terjadi lonjakan konsentrasi medan
-              listrik ekstrim di titik pemutusan. Tanpa penanganan, hal ini memicu <i>flashover</i> dan breakdown
-              tegangan tinggi.</p>
-            <p>Kit terminasi (3M Cold Shrink, Raychem Heat Shrink, Prysmian) menyertakan <b>Stress Control Tube</b> atau
-              <b>Built-in Stress Cone</b> dengan pendekatan geometris untuk menurunkan gradien medan listrik.</p>
+            <h3 class="section-h3">1.5 "Triple Point", Bahaya Void &amp; Tiga Metode Stress Control</h3>
+            <p>Di dalam kabel MV yang utuh, medan listrik terkurung sempurna antara konduktor bertegangan tinggi dan
+              <i>metallic shield</i> yang dibumikan sehingga garis gaya memancar lurus secara radial. Begitu lapisan
+              <i>semicon</i> dikupas, garis medan dipaksa membelok tajam menuju ujung <i>shield</i> yang terhenti dan
+              menumpuk rapat di <b>"Triple Point"</b> — titik temu tiga material berbeda (<b>insulasi XLPE</b>, <b>tepi
+                potongan semicon</b>, dan <b>udara/aksesoris</b>). Tanpa pengendalian stres, intensitas medan melampaui
+              kuat dielektrik udara hingga memicu ionisasi, <i>tracking</i>, dan tembus listrik.</p>
+            <p><b>Bahaya Rongga Udara (<i>Void</i>) vs <i>Corona</i>:</b> Jika celah udara mikro terjebak di antara XLPE
+              dan selongsong (dekat potongan <i>semicon</i> atau konektor), udara di dalam <i>void</i> mengalami tembus
+              listrik lokal berupa percikan mikroskopis (<b>Partial Discharge / PD</b>) pada tegangan operasi normal
+              yang mengikis insulasi hingga <i>breakdown</i>. (Bila peluahan terjadi di udara terbuka luar isolator,
+              disebut <b>Corona</b>).</p>
+            <ul>
+              <li><b>1. Metode Geometris (<i>Stress Cone</i>):</b> Terintegrasi pada aksesori <i>cold-shrink</i> atau
+                <i>push-on</i> (silikon/EPDM) berupa kerucut konduktif berprofil logaritmik/eksponensial di tepi
+                <i>semicon</i> untuk memperbesar radius lengkungan bidang tanah secara bertahap.</li>
+              <li><b>2. Metode Refraktif (<i>High-K Materials</i>):</b> Lapisan dengan permitivitas relatif
+                (ε<sub>r</sub>) sangat tinggi yang bekerja kapasitif seperti pembagi tegangan (<i>voltage divider</i>)
+                untuk "membelokkan" garis medan secara merata sepanjang selongsong yang lebih ringkas.</li>
+              <li><b>3. Metode Impedansi / Resistif Non-Linear:</b> Polimer berisi partikel SiC atau ZnO yang
+                konduktivitasnya naik drastis saat medan listrik melonjak (seperti <i>Stress Control Tube</i>
+                <i>heat-shrink</i> Raychem yang dipadukan dengan pita <b>SRM / void filler mastic</b>).</li>
+            </ul>
+
+            <div class="formula-card">
+              <div class="formula-header">📐 Studi Kuantitatif Stress Control: Perhitungan 11 kV &amp; Simulasi FEM 33 kV</div>
+              <div class="formula-case" style="margin-top:0; padding-top:0; border-top:none;">
+                <div class="formula-case-title">
+                  Kasus 3A — Penurunan Medan Listrik dengan Stress Cone
+                  <span class="case-tag">Sistem 11 kV · Power Solutions Hub (2026)</span>
+                </div>
+                <div class="case-steps">
+                  <div class="case-step">
+                    <span class="case-step-label">Parameter Dasar (V<sub>L-N</sub> = 11 / √3, r = 10 mm, R = 14 mm)</span>
+                    <span class="case-step-math">V ≈ <span class="case-step-result">6.35 kV</span> · ln(14 / 10) = 0.3365</span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">1. Tanpa Stress Control (tepi potongan tajam, r<sub>edge</sub> ≈ 1 mm)</span>
+                    <span class="case-step-math">6.35 / (1 × ln(14 / 1)) = 6.35 / 2.639 ≈ <span class="case-step-result warn">2.41 kV/mm</span> (aktual lebih ekstrem akibat efek singularitas)</span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">2. Dengan Stress Cone (radius efektif terjaga r = 10 mm)</span>
+                    <span class="case-step-math">6.35 / (10 × 0.3365) = 6.35 / 3.365 ≈ <span class="case-step-result">1.89 kV/mm</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="formula-case">
+                <div class="formula-case-title">
+                  Kasus 3B — Simulasi Finite Element Method (FEM) Tabung ESC
+                  <span class="case-tag">Terminasi XLPE 33 kV · ε<sub>r</sub>(XLPE)=2.3, ε<sub>r</sub>(ESC)=30</span>
+                </div>
+                <div class="case-steps">
+                  <div class="case-step">
+                    <span class="case-step-label">Tanpa Tabung Kontrol Stres (ESC)</span>
+                    <span class="case-step-math">Stres puncak di <i>triple point</i> → <span class="case-step-result warn">10.2 kV/mm</span></span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">Dengan Tabung ESC Standar (overlap 30 mm)</span>
+                    <span class="case-step-math">Stres turun lebih dari separuhnya → <span class="case-step-result">≈ 4.4 kV/mm</span></span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">Optimasi Panjang Overlap ESC (uji variasi per 5 mm)</span>
+                    <span class="case-step-math">Panjang optimal <b>10 mm</b> dari <i>triple point</i> → turun <span class="case-step-result">≈ 1 kV/mm lebih rendah</span></span>
+                  </div>
+                </div>
+                <div class="case-insight">
+                  <b>⚠️ Aturan Ketat Lapangan:</b> Karena profil <i>stress control</i> sensitif terhadap diameter insulasi
+                  (<code>r</code>, <code>R</code>) dan panjang <i>overlap</i> (terlalu pendek maupun terlalu panjang dari
+                  desain material justru menaikkan stres kembali), <b>jangan pernah mengira-ngira panjang kupasan atau
+                    overlap di luar instruksi resmi kit pabrikan</b>.
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="section-block">
@@ -1296,9 +1439,13 @@
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">2.1 Nomenklatur &amp; Membaca Kode Kabel (SPLN / IEC)</h3>
-            <p>Contoh Notasi Notional: <code>N2XSEBY 12/20 (24) kV 3x150 mm²</code></p>
+            <h3 class="section-h3">2.1 Nomenklatur, Kelas Tegangan &amp; Kabel Kertas (PILC)</h3>
+            <p>Contoh Notasi Notional: <code>N2XSEBY 12/20 (24) kV 3x150 mm²</code> (mengacu <b>SPLN-D3.025</b>, <b>IEC
+                60502-2</b>, dan <b>SNI IEC 60502-2</b>):</p>
             <ul>
+              <li><b>Notasi Tegangan U<sub>0</sub>/U (U<sub>m</sub>):</b> <code>12 kV</code> (U<sub>0</sub>, fasa ke
+                tanah) / <code>20 kV</code> (U, fasa ke fasa) / <code>24 kV</code> (U<sub>m</sub>, tegangan maksimum
+                sistem yang diizinkan).</li>
               <li><code>N</code> = Kabel standar VDE/IEC dengan konduktor Tembaga (Cu). <i>(Jika <code>NA</code> =
                 Konduktor Aluminium / Al)</i></li>
               <li><code>2X</code> = Isolasi Utama XLPE (Cross-linked Polyethylene).</li>
@@ -1307,19 +1454,24 @@
               <li><code>B</code> = Armouring pita baja ganda (Double Steel Tape Armour / DSTA).</li>
               <li><code>Y</code> = Outer Sheath berbahan PVC.</li>
             </ul>
+            <p><b>Catatan Kabel Kertas Lama (PILC / MIND):</b> Pada jaringan lama masih dijumpai kabel berinsulasi kertas
+              diresapi minyak (<i>Mass-Impregnated Non-Draining</i>). Aksesori seperti <b>Raychem EPKT</b> dan sistem
+              sambungan universal <b>EPKJ-R</b> memakai <i>oil barrier sleeves</i> dan <i>breakout</i> konduktif untuk
+              mengubah ujung kabel kertas menjadi setara kabel polimerik (<i>quasi-polymeric</i>).</p>
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">2.2 Konstruksi Fisik Lapisan Kabel TM</h3>
+            <h3 class="section-h3">2.2 Konstruksi Fisik 9 Lapisan Kabel TM (Dalam ke Luar)</h3>
             <ol>
-              <li><b>Conductor:</b> Tembaga (Cu) atau Aluminium (Al) Serabut Dipadatkan (Compact Stranded).</li>
-              <li><b>Conductor Screen:</b> Extruded Semiconductive Compound (menempel rapat di konduktor).</li>
-              <li><b>Insulation:</b> XLPE murni tanpa cacat/void.</li>
-              <li><b>Insulation Screen:</b> Extruded Strippable Semiconductive Layer.</li>
-              <li><b>Metallic Screen:</b> Copper Tape / Copper Wire Screen (CWS/CTS).</li>
-              <li><b>Bedding / Inner Sheath:</b> Extruded PVC / Non-hygroscopic Filler.</li>
-              <li><b>Armour:</b> Double Steel Tape (DSTA) / Steel Wire (SWA) / Aluminium Wire (AWA).</li>
-              <li><b>Outer Sheath:</b> Heavy Duty PVC / LSZH (Low Smoke Zero Halogen).</li>
+              <li><b>Conductor:</b> Tembaga (Cu) atau Aluminium (Al) serabut dipadatkan (<i>Compact Circular Stranded</i>) — menghantarkan arus beban utama.</li>
+              <li><b>Conductor Screen:</b> Kompon semikonduktif terekstrusi — menghaluskan permukaan konduktor pilin agar medan listrik di sisi dalam insulasi merata.</li>
+              <li><b>Insulation:</b> XLPE atau EPR murni tanpa cacat/<i>void</i> — menahan tegangan tinggi antara konduktor dan pembumian.</li>
+              <li><b>Insulation Screen (Semicon):</b> Kompon semikonduktif mudah kupas (<i>strippable</i>) — mengurung medan listrik tetap simetris radial.</li>
+              <li><b>Metallic Screen / Shield:</b> Pita tembaga (<i>Copper Tape</i>) atau kawat tembaga (<i>Copper Wire</i>) — mengalirkan arus kapasitif &amp; arus hubung singkat ke bumi.</li>
+              <li><b>Filler (Pengisi, khusus 3-core):</b> Material non-higroskopis — mengisi celah antar tiga inti agar kabel bulat dan padat tanpa menyerap air.</li>
+              <li><b>Inner Sheath / Bedding (kabel ber-armour):</b> PVC 90 °C terekstrusi — bantalan pelindung di atas ketiga inti sebelum lapisan <i>armour</i>.</li>
+              <li><b>Armour (opsional):</b> Pita baja galvanis ganda (DSTA) atau kawat baja/aluminium (SWA/AWA) — pelindung benturan mekanis &amp; tekanan tanah.</li>
+              <li><b>Outer Sheath:</b> PVC 90 °C terekstrusi / LSZH — melindungi seluruh bagian kabel dari kelembapan, bahan kimia tanah, dan cuaca.</li>
             </ol>
           </div>
 
@@ -1404,10 +1556,64 @@
 
           <div class="section-block">
             <h3 class="section-h3">2.5 Perhitungan KHA &amp; Derating Factor</h3>
-            <p>Arus Beban Terijin (I_real / I_derated) dihitung dari KHA Nominal dikalikan derating factor lingkungan:
-            </p>
+            <p>Angka KHA di katalog (kondisi standar udara 30 °C atau tanah 20 °C) tidak bisa dipakai mentah-mentah. Arus
+              Beban Terijin (I<sub>koreksi</sub> / I<sub>real</sub>) dihitung dengan mengalikan KHA dasar terhadap faktor
+              koreksi lingkungan:</p>
             <div class="formula-box">
-              I_real = I_nominal × f_temp × f_depth × f_resistivity × f_grouping
+              I_koreksi = I_dasar × k_suhu × k_kedalaman × k_resistivitas × k_grouping
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-header">🧮 Kasus Perhitungan 2B — Derating KHA Kabel 3-Core di Rak Udara</div>
+              <div class="formula-intro">
+                Jalur kabel <b>3-core XLPE tanpa armour 120 mm²</b> (Katalog PT Jembo Cable Company Tbk.) dipasang di
+                udara terbuka pada 1 rak berlubang (<i>perforated tray</i>) berisi <b>3 kabel saling bersentuhan
+                  (<i>touching</i>)</b> pada suhu ambien <b>40 °C</b>:
+              </div>
+              <div class="case-steps">
+                <div class="case-step">
+                  <span class="case-step-label">1. KHA Dasar di Udara (30 °C)</span>
+                  <span class="case-step-math">I<sub>dasar</sub> = <span class="case-step-result">351 A</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">2. Faktor Koreksi Suhu Udara 40 °C (konduktor maks 90 °C)</span>
+                  <span class="case-step-math">k<sub>suhu</sub> = <span class="case-step-result">0.91</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">3. Faktor Grouping (3 kabel touching pada 1 perforated tray)</span>
+                  <span class="case-step-math">k<sub>grouping</sub> = <span class="case-step-result">0.82</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">4. KHA Efektif di Lapangan (I<sub>koreksi</sub>)</span>
+                  <span class="case-step-math">351 A × 0.91 × 0.82 = <span class="case-step-result warn">≈ 261.9 A</span> (turun hampir 90 A dari katalog)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">2.6 Radius Tekuk Minimum (Minimum Bending Radius)</h3>
+            <p>Menekuk kabel terlalu tajam saat masuk kubikel atau parit galian merusak struktur insulasi dan memisahkan
+              lapisan <i>semicon</i>. Panduan <b>TE Connectivity Raychem</b> menetapkan batas terminasi <code>R = 10 × D</code>
+              (<i>D</i> = diameter luar jaket kabel), namun mewajibkan teknisi <b>membandingkan dengan rekomendasi
+                pabrikan kabel dan memilih nilai yang lebih besar</b> (serta memanaskan kabel hingga ± 80 °C sebelum
+              ditekuk agar lentur).</p>
+            <div class="formula-card">
+              <div class="formula-header">📏 Kasus Perhitungan 2A — Kabel Single-Core N2XSY 120 mm² (Jembo, D = 29.2 mm)</div>
+              <div class="case-steps">
+                <div class="case-step">
+                  <span class="case-step-label">Acuan Minimum Aksesori (raychem.pdf: 10 × D)</span>
+                  <span class="case-step-math">R<sub>TE</sub> = 10 × 29.2 mm = <span class="case-step-result">292 mm</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">Acuan Minimum Pabrikan Kabel (Katalog Jembo: ≈ 18 × D)</span>
+                  <span class="case-step-math">R<sub>kabel</sub> = <span class="case-step-result warn">526 mm</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">Keputusan Lapangan Wajib (Pilih Nilai Terbesar)</span>
+                  <span class="case-step-math">526 mm &gt; 292 mm → Radius tekuk minimum wajib dijaga <span class="case-step-result warn">526 mm</span></span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1431,6 +1637,38 @@
               <li><b>Kanal Terowongan (Tunneling):</b> Untuk instalasi masif. Manhole pengawas tiap 50m dengan bak
                 penangkap air 40×40×20 cm.</li>
             </ul>
+
+            <div class="formula-card">
+              <div class="formula-header">📊 Kasus Perhitungan 1 — Dampak Keandalan &amp; Energy Not Supplied (ENS) SKTM 20 kV</div>
+              <div class="formula-intro">
+                Studi implementasi SKTM 20 kV sepanjang <b>2.758 m</b> (kabel N2XSY menyuplai 11 gardu distribusi, total
+                kapasitas trafo <b>1.560 kVA</b>) di <b>Penyulang SM3 GI Tomohon</b> (Tangkawarouw et al., 2026) yang
+                menggantikan SUTM rawan gangguan petir dan sentuhan pohon:
+              </div>
+              <div class="case-steps">
+                <div class="case-step">
+                  <span class="case-step-label">Rumus Dasar ENS</span>
+                  <span class="case-step-math">ENS = Durasi Gangguan Rata-Rata (jam) × Beban Rata-Rata (kW)</span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">Daya Aktif Terlayani (cos φ = 0.85)</span>
+                  <span class="case-step-math">P = 1.560 kVA × 0.85 = <span class="case-step-result">1.326 kW</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">Perbandingan Investasi &amp; Umur Layanan</span>
+                  <span class="case-step-math">Biaya SKTM <b>3–5× SUTM</b> · Umur XLPE <span class="case-step-result">30–40 thn</span> vs SUTM ~20 thn</span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">Pengurangan ENS Tahunan Penyulang SM3</span>
+                  <span class="case-step-math">Penghematan energi tak tersalurkan → <span class="case-step-result">16.930 kWh / tahun</span></span>
+                </div>
+              </div>
+              <div class="case-insight">
+                <b>💡 Implikasi Lapangan:</b> Apabila satu saja <i>joint</i> atau terminasi gagal akibat pengerjaan
+                ceroboh, biaya galian ulang, penggantian kit, serta kembalinya angka ENS akan langsung menggerus seluruh
+                manfaat keandalan infrastruktur kabel tanah yang dibangun mahal tersebut.
+              </div>
+            </div>
           </div>
 
           <div class="section-block">
@@ -1518,14 +1756,82 @@
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">4.1 Jenis Joint &amp; 4.2 Terminasi Indoor vs Outdoor</h3>
+            <h3 class="section-h3">4.1 Peta Teknologi (Heat-Shrink vs Cold-Shrink vs Push-On) &amp; 4.2 Jenis Terminasi / Joint</h3>
+            <p>Pemilihan teknologi tidak cukup berdasarkan harga beli semata, melainkan harus mempertimbangkan izin kerja
+              panas (<i>hot-work permit</i>), ruang kerja, serta variasi dimensi kabel:</p>
+            <div style="overflow-x:auto; margin:12px 0 16px;">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Kriteria</th>
+                    <th>Heat-Shrink (Susut Panas)</th>
+                    <th>Cold-Shrink (Susut Dingin)</th>
+                    <th>Push-On / Slip-On</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Cara Kontrol Stres</b></td>
+                    <td>Tabung kontrol stres susut panas + <i>mastic</i> / SRM pengisi celah</td>
+                    <td>Tabung elastomer pra-regang dengan <i>stress cone</i> terintegrasi</td>
+                    <td>Bodi elastomer cetak pabrik dengan <i>stress cone</i> internal yang didorong masuk</td>
+                  </tr>
+                  <tr>
+                    <td><b>Alat Pemasangan</b></td>
+                    <td>Membutuhkan <i>propane torch</i> atau <i>heat gun</i></td>
+                    <td>Tanpa sumber panas — menarik spiral <i>holdout core</i></td>
+                    <td>Pelumas dan dorongan mekanis (kadang alat bantu dorong ukuran besar)</td>
+                  </tr>
+                  <tr>
+                    <td><b>Izin Kerja Panas</b></td>
+                    <td>Ya (nyala api terbuka / udara panas)</td>
+                    <td>Tidak</td>
+                    <td>Tidak</td>
+                  </tr>
+                  <tr>
+                    <td><b>Sensitivitas Keterampilan</b></td>
+                    <td>Sedang–tinggi (pemanasan tak rata memicu kerutan atau <i>void</i>)</td>
+                    <td>Rendah–sedang (teknik tarik <i>core</i>, lebih toleran dimensi)</td>
+                    <td>Rendah–sedang (butuh presisi kupasan tinggi &amp; kecocokan ukuran ketat)</td>
+                  </tr>
+                  <tr>
+                    <td><b>Toleransi Ukuran Kabel</b></td>
+                    <td>Lebar (menyusut mengikuti profil kabel)</td>
+                    <td>Lebar (karet pra-regang menutup rentang diameter luas)</td>
+                    <td>Lebih sempit (harus pas dengan diameter dalam bodi cetak)</td>
+                  </tr>
+                  <tr>
+                    <td><b>Aplikasi Paling Tepat</b></td>
+                    <td>Terminasi indoor/outdoor umum, tiang udara, retrofit</td>
+                    <td>Area berbahaya/ATEX, ruang terbatas (<i>confined space</i>), panel switchgear</td>
+                    <td>Bushing transformator, switchgear, konektor siku (<i>elbow</i>) lepas-pasang</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <ul>
-              <li><b>Cold Shrink:</b> Pemasangan tanpa torch pemanas, menggunakan sistem inti plastik spiral yang
-                ditarik out. Kedap air presisi tinggi (3M QT-III / QS-III).</li>
-              <li><b>Heat Shrink:</b> Menggunakan torch pemanas (Raychem HVT-Z / TFTI / TFTO / MXSU). Fleksibel dan
-                ekonomis.</li>
-              <li><b>Indoor vs Outdoor Termination:</b> Terminasi Outdoor wajib dilengkapi <i>Weather Sheds / Skirts</i>
-                tambahan untuk mencegah arus bocor (tracking) akibat paparan hujan dan polusi lingkungan.</li>
+              <li><b>Terminasi Indoor vs Outdoor:</b> Lingkungan <i>indoor</i> (panel kering/bersih) butuh jarak rambat
+                (<i>creepage distance</i>) lebih pendek dibanding <i>outdoor</i> (tiang/gardu terbuka berisiko hujan,
+                debu, kabut garam) yang wajib bersirip payung (<i>sheds/skirts</i>). Lini Raychem meliputi
+                <b>APKT</b> (≤ 36 kV) &amp; <b>EPKT</b> (≤ 33 kV) bertabung luar merah <b>HVOT</b> tahan <i>tracking</i>,
+                serta seri <i>cold-shrink</i> <b>CSTI</b> (indoor) / <b>CSTO</b> (outdoor) hingga 24 kV dan <b>3M
+                  QT-III</b>.</li>
+              <li><b>Konektor Terpisah (<i>Screened Separable Connectors</i>) &amp; Plug-In:</b> Untuk kubikel RMU/GIS
+                kompak (bushing C1 630 A / C2 1250 A sesuai <b>EN 50181</b>) seperti seri <b>RSTI</b> (≤ 36 kV, varian
+                <i>coupling</i> RSTI-CC &amp; <i>surge arrester</i> RSTI-SA), <b>ELBC</b> (≤ 24 kV), <b>RSES/RSSS</b>
+                (≤ 24/36 kV), <b>RPIT</b> (≤ 42 kV, 800–1250 A), serta adaptor <b>RICS / RCAB</b> (≤ 24 kV). Di dalam
+                bodi <i>dead-front</i> ini tertanam lapisan konduktif luar, insulasi, <i>stress cone</i>, dan
+                <i>Faraday cage</i> di area baut.</li>
+              <li><b>Joint Heat-Shrink (<i>Straight</i> &amp; <i>Transition</i>):</b> Seri <b>EPKJ</b> (11–33 kV,
+                termasuk transisi XLPE–PILC), <b>MXSU/MXST/MXSW/MXAW</b> (≤ 36/42 kV), dan generasi <i>triple-extruded</i>
+                <b>Rayfit</b> (waktu susut singkat, <i>recovery force</i> tinggi, profil ramping). <i>Shelf-life</i> tak
+                terbatas di suhu normal dan galian bisa langsung di-<i>backfill</i> &amp; kabel dioperasikan setelah
+                selesai.</li>
+              <li><b>Joint Cold-Shrink &amp; Resin Tahan Banjir:</b> Seri <b>CSJA</b> (15–35 kV, IEEE 404) dengan
+                <i>integrated neutral sock</i> tanpa <i>mastic</i> berantakan; serta <b>CSJT</b> (≤ 36/42 kV, contoh
+                <code>CSJT-36D/1XU-1XU</code> untuk 95–240 mm², insulasi 25.7–38.0 mm, selubung maks 54 mm) yang
+                memadukan bodi <i>cold-shrink</i> dan tuangan <b>resin poliuretan elastis</b> untuk <i>manhole</i>
+                tergenang air.</li>
             </ul>
           </div>
 
@@ -1731,13 +2037,61 @@
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">4.5 Aturan Material Lug: Tembaga (Cu), Aluminium (Al), &amp; Bimetal</h3>
+            <h3 class="section-h3">4.7 Konektor Konduktor, Material Lug &amp; Kontinuitas Shield</h3>
             <div class="teach-box">
               <b>⚠️ Aturan Wajib Material Lug:</b>
               <br>• Konduktor Tembaga (Cu) ke Terminal Tembaga (Cu) ➔ Gunakan Lug <b>Full Copper (Cu)</b>.
               <br>• Konduktor Aluminium (Al) ke Terminal Aluminium (Al) ➔ Gunakan Lug <b>Full Aluminium (Al)</b>.
               <br>• Konduktor Aluminium (Al) ke Terminal Tembaga (Cu) ➔ <b>WAJIB LUG BIMETAL</b> (Barrell Aluminium +
               Pad Tembaga) untuk mencegah <i>korosi galvanik</i> akibat efek Bimetallic Potential.
+            </div>
+            <ul>
+              <li><b>Konektor Kompresi (<i>Compression / Crimp</i>):</b> Ditekan memakai tang <i>crimping</i> hidrolik
+                dan mata <i>dies</i> yang tepat. Pada <i>joint heat-shrink</i>, celah dan lekukan bekas tekanan wajib
+                diratakan dengan pita <b>mastic pengisi celah (<i>void filler</i>)</b> agar bebas udara.</li>
+              <li><b>Konektor Mekanis Baut Putus (<i>Mechanical Shear-Bolt</i>, IEC 61238):</b> Seperti seri
+                <b>BSM/BSSU</b>; tidak butuh alat <i>crimping</i>, cukup kencangkan baut dengan kunci sok/<i>impact</i>
+                hingga kepala baut patah pada torsi kalibrasi pabrik. Sifat <i>range-taking</i> (mis. 95–240 mm²) cocok
+                untuk Cu maupun Al (pada Rayfit cukup dipadukan <i>stress control patch</i>).</li>
+              <li><b>Kontinuitas &amp; Pembumian Metallic Shield:</b> Pada terminasi, gunakan sistem <b>solderless
+                  grounding</b> (<i>roll spring</i> + <i>earth braid</i> atau konektor mekanis tanpa solder agar panas
+                tidak melelehkan XLPE). Pada <i>joint</i>, <i>shield</i> disambung memakai konektor <i>shear-bolt</i>
+                khusus (≤ 35 mm²) atau dibungkus <i>copper mesh</i>. Desain <i>screen bonding</i> sistem
+                (<i>single-point</i>, <i>both-ends</i>, atau <i>cross-bonded</i>) tetap merupakan keputusan desain rute
+                jaringan tersendiri.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">4.8 Panduan Membaca Kode Part Number &amp; Jendela Diameter (Kasus 4)</h3>
+            <p>Sebelum membuka kotak kit di meja kerja, teknisi wajib memverifikasi kecocokan kode katalog terhadap
+              spesifikasi kabel aktual:</p>
+            <ul>
+              <li><b>Contoh Kode Terminasi <code>APKT-17C 3X O-H3-T</code>:</b> <code>APKT</code> (terminasi heat-shrink MV)
+                · <code>17</code> (kelas 12/17.5 kV) · <code>C</code> (95–240 mm²) · <code>3</code> (3-core) ·
+                <code>X</code> (XLPE) · <code>O</code> (Outdoor) · <code>H3</code> (panjang ekor / <i>tail length</i> 800 mm).
+                <i>(Lug, armour kit, &amp; grounding kit dicek terpisah bila bukan paket dasar).</i></li>
+              <li><b>Contoh Kode Transition Joint <code>EPKJ 17 C 3XU 3SB -W</code>:</b> <code>EPKJ</code> (joint lurus
+                &amp; transisi) · <code>17</code> (11–17.5 kV) · <code>C</code> (11 kV: 240–400 mm²; 17.5 kV: 185–300 mm²)
+                · <code>3XU</code> (kabel 1: 3-core polimerik EPR/XLPE) · <code>3SB</code> (kabel 2: 3-core kertas
+                PILC) · <code>-W</code> (khusus kabel ber-armour kawat baja 3c–3c SWA).</li>
+            </ul>
+            <div class="formula-card">
+              <div class="formula-header">🔍 Kasus 4 — Pencocokan Jendela Diameter (Diameter Window) Joint MXSU 24 kV</div>
+              <div class="formula-intro">
+                Kabel uji: <b>1-core XLPE 24 kV 150 mm²</b> dengan Ø konduktor = <b>14.1 mm</b>, Ø luar insulasi =
+                <b>26.0 mm</b>, dan Ø luar selubung = <b>35.0 mm</b>.
+              </div>
+              <div class="case-steps">
+                <div class="case-step">
+                  <span class="case-step-label">MXSU-5121 (50–150 mm²)</span>
+                  <span class="case-step-math">Ø cond 7.2–15.0 mm · Ø ins 20.2–29.5 mm · Ø selubung 28–38 mm → <span class="case-step-result">MASUK</span></span>
+                </div>
+                <div class="case-step">
+                  <span class="case-step-label">MXSU-5131 (95–240 mm²)</span>
+                  <span class="case-step-math">Ø cond 10.3–19.2 mm · Ø ins 23.0–33.6 mm · Ø selubung 30–43 mm → <span class="case-step-result">MASUK</span></span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1752,14 +2106,60 @@
           </div>
 
           <div class="section-block">
-            <h3 class="section-h3">5.2 SOP K3 Wajib Sebelum Memotong Kabel</h3>
+            <h3 class="section-h3">5.1 Prinsip Persiapan Kabel (Identik untuk Terminasi &amp; Jointing)</h3>
+            <p>Teknik persiapan kupasan kabel untuk <i>joint</i> pada dasarnya identik dengan terminasi (TE Connectivity
+              Raychem). Empat aturan wajib yang harus dipegang setiap teknisi:</p>
+            <ol>
+              <li><b>Bersihkan Sisa Semicon Tanpa Melukai XLPE:</b> Kupas <i>insulation screen</i> sesuai panjang
+                instruksi. Jika masih ada residu hitam menempel kuat, gosok perlahan memakai <b>ampelas non-konduktif
+                  (≥ 120 grit) secara melingkar dan merata</b> — hindari mengampelas memanjang agar tidak membuat alur
+                cekungan, dan pastikan pisau tidak pernah menyentuh permukaan XLPE.</li>
+              <li><b>Ratakan Batas Potongan Semicon:</b> Tepi batas <i>semicon</i> tidak boleh bergerigi atau berujung
+                tajam karena akan melipatgandakan konsentrasi medan listrik.</li>
+              <li><b>Bersihkan dengan Pelarut Bebas Minyak (Arah Usapan Wajib):</b> Gunakan kain <i>lint-free</i>
+                dibasahi pelarut bebas minyak (<i>oil-free solvent</i>). Usap wajib dari <b>ujung konduktor / XLPE
+                  bersih menuju ke arah semicon / shield</b> — jangan pernah sebaliknya agar partikel karbon tidak
+                terseret ke atas insulasi.</li>
+              <li><b>Tiruskan (<i>Taper</i>) Ujung Insulasi Jika Diperlukan:</b> Sesuai panduan <code>raychem.pdf</code>,
+                apabila transisi ujung insulasi XLPE ke laras lug/konektor memiliki tepi tajam, lakukan penirusan ringan
+                sesuai petunjuk kit.</li>
+            </ol>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">5.2 SOP K3 &amp; Kesiapan Peralatan Sebelum Memotong Kabel</h3>
             <ul>
               <li><b>LOTO (Lockout / Tagout):</b> Memastikan sakelar breaker terkunci dan diberi papan peringatan.</li>
-              <li><b>Verifikasi Bebas Tegangan:</b> Menggunakan Detector Voltage TM 20kV.</li>
-              <li><b>Grounding &amp; Discharge Rod:</b> Membuang muatan sisa kapasitif kabel ke tanah sebelum disentuh
-                tangan.</li>
-              <li><b>APD Wajib:</b> Helm K3, Sarung Tangan Isolasi 20kV, Sepatu Safety Dielektrik, Kacamata Safety.</li>
+              <li><b>Verifikasi Bebas Tegangan &amp; Discharge:</b> Cek dengan <i>Voltage Detector</i> TM 20kV, lalu
+                pasang <i>grounding &amp; discharge rod</i> untuk membuang muatan kapasitif sisa sebelum disentuh.</li>
+              <li><b>APD Wajib (Standar Raychem &amp; K3 TM):</b> <i>Wearpack/overalls</i>, helm K3, sarung tangan
+                isolasi 20kV, sepatu keselamatan dielektrik, serta <i>safety glasses</i> (pengguna kacamata resep wajib
+                memakai kacamata <i>safety</i> sesuai resep).</li>
+              <li><b>Pemeriksaan Torch Gas &amp; Ventilasi:</b> Sebelum menyalakan <i>propane torch</i>, periksa seluruh
+                sambungan selang, katup, dan regulator dari kebocoran gas. Saat bekerja di ruang terbatas /
+                <i>manhole</i>, pastikan ventilasi udara memadai untuk mencegah akumulasi asap pemanasan dan uap
+                pelarut.</li>
             </ul>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">5.3 Checklist Kesiapan Sebelum Masuk Meja Praktik</h3>
+            <div class="teach-box">
+              <b>✅ 5 Poin Verifikasi Wajib Sebelum Mengupas Kabel:</b>
+              <br>1. <b>Verifikasi Kecocokan Kit &amp; Kabel:</b> Cocokkan kelas U<sub>0</sub>/U/U<sub>m</sub>, jumlah
+              core, jenis insulasi (XLPE/EPR/PILC), tipe pelindung (tape/wire), dan jendela diameter konduktor,
+              insulasi, serta selubung.
+              <br>2. <b>Cek APD &amp; Keselamatan Area:</b> APD lengkap terpasang, selang &amp; regulator <i>torch</i>
+              bebas bocor, area bebas bahan mudah terbakar dan berventilasi baik.
+              <br>3. <b>Cek Alat Kebersihan:</b> Kain <i>lint-free</i>, <i>oil-free solvent</i>, dan ampelas
+              non-konduktif (≥ 120 grit) dalam kondisi bersih — dilarang keras memakai kain bekas oli atau ampelas
+              konduktif.
+              <br>4. <b>Buka Lembar Instruksi Kit (<i>Installation Instruction</i>):</b> Jangan mengandalkan hafalan
+              ukuran dari seri lain; setiap seri (APKT, EPKT, MXSU, Rayfit, CSJA, RSTI, 3M QT-III) punya panjang kupasan
+              (<i>cut-back dimensions</i>) dan titik <i>overlap</i> spesifik.
+              <br>5. <b>Ingat 3 Musuh Utama di Meja Praktik:</b> Goresan pisau pada XLPE, sisa serpihan <i>semicon</i> di
+              insulasi, serta rongga udara (<i>void</i>) / kelembapan di area <i>triple point</i>.
+            </div>
           </div>
         </section>
 
@@ -1817,8 +2217,28 @@
                 <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Cacat pabrikasi / expired kit</div>
               </div>
             </div>
-            <p><b>Kesimpulan:</b> Lebih dari 72% kegagalan di lapangan disebabkan oleh *human error* dan ketidakpahaman
+            <p><b>Kesimpulan:</b> Lebih dari 72% kegagalan di lapangan disebabkan oleh <i>human error</i> dan ketidakpahaman
               jointer. Pelatihan berstandar kompetensi ini dirancang untuk menghapus risiko tersebut.</p>
+
+            <div class="formula-card">
+              <div class="formula-header">🔬 Studi Forensik Laboratorium — 8 Sampel Terminasi XLPE 33 kV Single-Core</div>
+              <div class="formula-intro">
+                Membedah 8 sampel terminasi (4 gagal &lt; 2 tahun, 2 sehat dilepas dari jaringan, dan 2 baru) dalam studi
+                <i>Analysis of Failed Cable Termination: Role of Workmanship and Electrical Stresses</i> mengungkap 4 pola
+                kesalahan kerja nyata di lapangan:
+              </div>
+              <ul>
+                <li><b>Luka Sayatan XLPE Dekat Lug:</b> Bekas sayatan tajam memicu penumpukan stres listrik lokal → jejak karbon (<i>tracking</i>) → insulasi tembus.</li>
+                <li><b>Kawat Grounding Menembus Insulasi Utama:</b> Kawat tembaga diikat serampangan memakai klem selang (<i>hose clamp</i>) hingga ujung kawat menusuk masuk ke insulasi.</li>
+                <li><b>Korosi Galvanik Akibat Bocornya Segel Sambungan:</b> Air &amp; debu masuk ke <i>cable junction</i>, memicu reaksi elektrolit antara <i>copper screen</i> dan <i>aluminium armour</i> menjadi serbuk putih-hijau Al-oksida &amp; Cu-oksida (terkonfirmasi uji <b>EDS</b>) hingga jalur <i>grounding</i> putus.</li>
+                <li><b>Pemanasan Heat-Shrink Tidak Merata &amp; Sisa Semicon:</b> Ketebalan dinding selongsong timpang di tiga titik (<b>1.34 mm</b>, <b>1.74 mm</b>, dan <b>3.07 mm</b>), namun pulih seragam menjadi <b>3.57 mm</b>, <b>3.72 mm</b>, dan <b>3.77 mm</b> setelah dipanaskan ulang merata di oven 200 °C. Bahkan pada sampel "sehat" ditemukan XLPE masih kasar (tidak dipoles), serpihan <i>semicon</i> tertinggal, dan tepi potongan tidak diratakan.</li>
+              </ul>
+              <div class="case-insight">
+                <b>📌 Pelajaran Lapangan:</b> Kabel MV tidak mengenal istilah <i>"yang penting tersambung"</i>. Celah udara
+                sekecil apa pun, goresan pisau yang nyaris tak terlihat, atau segel lembap akan merusak insulasi perlahan
+                selama berbulan-bulan hingga meledak saat berbeban.
+              </div>
+            </div>
           </div>
 
           <div class="section-block">
@@ -1921,6 +2341,104 @@
               <br>• <b>Sekuens Baku Lapangan (Bab 3):</b> <code>Megger Test (Insulation Resistance)</code> ➔ <code>DC Withstand / Hipot</code> ➔ <code>Megger Ulang</code> ➔ <code>Power Frequency AC / VLF Test</code> ➔ <code>Megger Ulang</code> ➔ <code>Energize</code>.
               <br>• Pola <i>"cek isolasi sebelum &amp; sesudah setiap pengujian berat"</i> memastikan setiap tahap pengujian tidak merusak isolasi kabel yang tadinya sehat.
             </div>
+
+            <h4 style="margin:18px 0 8px; font-size:14px; color:var(--text);">Parameter Uji Tipe Laboratorium (CENELEC HD 629.1 / IEC 60502-4 / IEEE 48 &amp; 404 / Raychem PPS 3013)</h4>
+            <p>Agar layak dipasarkan, setiap kit wajib lulus uji laboratorium terakreditasi (mis. ISO-17025 TE Connectivity). Berikut contoh parameter uji minimum untuk kelas <b>U<sub>m</sub> = 24 kV</b>:</p>
+            <div style="overflow-x:auto; margin:10px 0 0;">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Parameter Pengujian</th>
+                    <th>Contoh Nilai Uji (Kelas U<sub>m</sub> = 24 kV)</th>
+                    <th>Tujuan Pengujian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Ketahanan Tegangan AC</b><br><small style="color:var(--text-dim)">AC Voltage Withstand</small></td>
+                    <td>55 kV / 1 menit &amp; 48 kV / 4 jam (Joint 36 kV PPS 3013); 57 kV / 5 mnt (CSTI/CSTO 24 kV); 54 kV / 5 mnt (RSTI 24 kV)</td>
+                    <td>Memastikan insulasi tidak tembus atau <i>flashover</i> saat tegangan lebih frekuensi daya.</td>
+                  </tr>
+                  <tr>
+                    <td><b>Ketahanan Impuls Petir (BIL)</b><br><small style="color:var(--text-dim)">Impulse Withstand</small></td>
+                    <td>150 kV (Joint 24 kV PPS 3013: 10 positif &amp; 10 negatif 1.2/50 μs); 125 kV (CSTI/CSTO &amp; RSTI 24 kV)</td>
+                    <td>Menguji kemampuan menahan lonjakan sesaat akibat sambaran petir maupun <i>switching</i>.</td>
+                  </tr>
+                  <tr>
+                    <td><b>Peluahan Sebagian (PD)</b><br><small style="color:var(--text-dim)">Partial Discharge</small></td>
+                    <td>≤ 3 pC pada 15 kV &amp; ≤ 20 pC pada 24 kV (PPS 3013); &lt; 10 pC pada 2 U<sub>0</sub> (CSTI/CSTO); &lt; 5 pC pada 2 U<sub>0</sub> (RSTI)</td>
+                    <td>Mendeteksi keberadaan rongga udara (<i>void</i>) berbahaya di antarmuka insulasi &amp; <i>triple point</i>.</td>
+                  </tr>
+                  <tr>
+                    <td><b>Siklus Beban &amp; Rendam Air</b><br><small style="color:var(--text-dim)">Load Cycling</small></td>
+                    <td>63 siklus (5 jam panas pada 95 °C untuk XLPE, 3 jam dingin) di udara &amp; terendam air 1 m tanpa jaket luar (PPS 3013)</td>
+                    <td>Membuktikan segel kedap air tetap rapat saat kabel memuai &amp; menyusut berulang.</td>
+                  </tr>
+                  <tr>
+                    <td><b>Hubung Singkat &amp; Benturan</b><br><small style="color:var(--text-dim)">Short-Circuit &amp; Impact</small></td>
+                    <td>Jatuh beban baji 4 kg dari 2 m (6× untuk kabel ber-armour) &amp; hubung singkat simetris/tanah 1 detik (PPS 3013)</td>
+                    <td>Memastikan kekuatan mekanis bodi <i>joint</i> serta keandalan konektor &amp; <i>shield</i> saat gangguan arus besar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">7.3 Pertanyaan Diskusi Kelas (5 Kasus Lapangan)</h3>
+            <ol>
+              <li>Mengapa simulasi FEM pada terminasi 33 kV menunjukkan bahwa panjang <i>overlap</i> tabung ESC yang terlalu pendek maupun terlalu panjang dari nilai optimal (10 mm pada desain uji tersebut) sama-sama menaikkan stres di <i>triple point</i>? Bagaimana memastikan dimensi kupasan di lapangan tidak meleset?</li>
+              <li>Pada parit galian yang tergenang air tanah tinggi dan sulit dikeringkan sempurna, bandingkan pertimbangan teknis &amp; logistik memilih <i>joint cold-shrink</i> dengan resin poliuretan (<b>CSJT</b>) dibanding <i>joint heat-shrink</i> (<b>EPKJ / Rayfit</b>).</li>
+              <li>Jika seorang rekan mengusap insulasi XLPE dengan arah dari <i>semicon</i> menuju ke ujung konduktor, risiko apa yang ia ciptakan terhadap nilai <i>Partial Discharge</i> (PD) saat uji pasca-instalasi?</li>
+              <li>Diskusikan perbedaan tantangan lapangan saat memasang <i>screened separable connector</i> (<b>RSTI</b>) di kompartemen kubikel RMU yang sempit (terkait batas <i>bending radius</i>) dibanding memasang terminasi outdoor (<b>APKT / EPKT</b>) di atas tiang distribusi 20 kV.</li>
+              <li>Merujuk kasus korosi galvanik antara <i>copper screen</i> dan <i>aluminium armour</i> pada studi forensik 33 kV, langkah pemeriksaan apa saja yang wajib dilakukan pada tahap <i>outer sealing</i> untuk mencegah masuknya air dan debu?</li>
+            </ol>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-h3">7.4 Kuis Pemahaman Teori (10 Soal &amp; Kunci Pembahasan)</h3>
+            <p>Klik tiap pertanyaan di bawah untuk melihat kunci jawaban dan pembahasan teknisnya sebelum masuk sesi praktik:</p>
+
+            <details class="quiz-details">
+              <summary>1. Berapa persentase kegagalan aksesori MV yang bersumber dari kesalahan instalasi, dan bagaimana perbandingan biaya investasi awal SKTM vs SUTM pada studi Penyulang SM3 Tomohon?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> <b>Lebih dari 50%</b> kegagalan berasal dari kesalahan instalasi, sedangkan investasi awal SKTM tercatat <b>3 hingga 5 kali lebih mahal</b> per kilometer dibanding SUTM. Kegagalan dini akibat kecerobohan kerja langsung menggerus manfaat keandalan (pengurangan ENS) yang dibangun mahal.</div>
+            </details>
+            <details class="quiz-details">
+              <summary>2. Sebutkan minimal tiga kesalahan workmanship pada pembedahan sampel terminasi XLPE 33 kV yang gagal &lt; 2 tahun.</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> (a) Luka sayatan pada XLPE di dekat <i>lug</i>, (b) kawat <i>grounding</i> diikat <i>hose clamp</i> hingga menembus insulasi, (c) kebocoran segel yang memicu korosi galvanik Cu–Al (teruji EDS), dan (d) pemanasan <i>heat-shrink</i> tak merata (1.34–3.07 mm vs 3.57–3.77 mm di oven 200 °C) serta sisa serpihan <i>semicon</i>.</div>
+            </details>
+            <details class="quiz-details">
+              <summary>3. Kabel 3-core XLPE tanpa armour 120 mm² punya KHA dasar di udara (30 °C) = 351 A. Jika dipasang 3 kabel touching pada 1 perforated tray di suhu 40 °C (k_suhu = 0.91; k_grouping = 0.82), berapa KHA efektifnya?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> <b>261.9 A</b>. Perhitungan: <code>I_koreksi = 351 A × 0.91 × 0.82 = 261.9162 A ≈ 261.9 A</code> (mengacu tabel KHA &amp; faktor koreksi PT Jembo Cable Company Tbk.).</div>
+            </details>
+            <details class="quiz-details">
+              <summary>4. Kabel single-core N2XSY 120 mm² memiliki D = 29.2 mm. Jika panduan raychem.pdf menetapkan 10 × D sedangkan katalog pabrikan kabel 526 mm, mana yang wajib diterapkan dan mengapa?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> <b>526 mm</b>. Hitungan <code>10 × 29.2 = 292 mm</code> lebih kecil dari batas pabrikan kabel (526 mm). Aturan <code>raychem.pdf</code> mewajibkan memilih nilai yang lebih besar agar insulasi dan <i>semicon</i> tidak rusak oleh tekukan berlebih.</div>
+            </details>
+            <details class="quiz-details">
+              <summary>5. Apa yang dimaksud dengan "triple point" pada kabel MV dan mengapa medan listrik melonjak tajam saat semicon dikupas?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> <b>Triple point</b> adalah titik temu tiga batas material berbeda: insulasi XLPE, tepi lapisan <i>semicon</i>, dan udara/komponen aksesori di atasnya. Garis medan listrik yang tadinya lurus radial terputus mendadak di tepi <i>semicon</i> tajam (radius efektif <i>r</i> sangat kecil) sehingga menumpuk rapat.</div>
+            </details>
+            <details class="quiz-details">
+              <summary>6. Menggunakan rumus E = V / (r × ln(R/r)), hitung kuat medan listrik E pada sistem 11 kV (V_L-N ≈ 6.35 kV) jika stress cone dipasang dengan r = 10 mm dan R = 14 mm (ln(1.4) ≈ 0.3365).</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> <b>1.89 kV/mm</b>. Perhitungan: <code>E = 6.35 / (10 × 0.3365) = 6.35 / 3.365 ≈ 1.887 ≈ 1.89 kV/mm</code>.</div>
+            </details>
+            <details class="quiz-details">
+              <summary>7. Dalam simulasi FEM terminasi XLPE 33 kV, berapa nilai stres di triple point sebelum dan sesudah dipasang tabung kontrol stres (ESC)?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> Tanpa ESC stres mencapai <b>10.2 kV/mm</b>; setelah dipasang ESC menutupi <i>triple point</i> turun drastis menjadi sekitar <b>4.4 kV/mm</b> (dan turun ≈ 1 kV lagi saat panjang <i>overlap</i> dioptimalkan ke 10 mm).</div>
+            </details>
+            <details class="quiz-details">
+              <summary>8. Sebutkan tiga metode utama pengendalian stres listrik (stress control) beserta contoh penerapannya.</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> (1) <b>Geometris</b> (<i>stress cone</i> karet silikon/EPDM pada <i>cold-shrink / push-on</i>), (2) <b>Refraktis / High-K</b> (material permitivitas tinggi sebagai pembagi tegangan kapasitif), dan (3) <b>Impedansi / Resistif Non-Linear</b> (partikel SiC/ZnO atau tabung kontrol stres + pita mastic/SRM pada sistem <i>heat-shrink</i>).</div>
+            </details>
+            <details class="quiz-details">
+              <summary>9. Kapan sebaiknya memilih teknologi cold-shrink (CSTI/CSTO atau CSJA/CSJT) dibanding heat-shrink (APKT/EPKT atau MXSU)?</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> Saat bekerja di <b>area berbahaya/ATEX</b>, <b>ruang terbatas (<i>confined space</i>)</b>, lokasi tanpa izin kerja panas (<i>hot-work permit</i> / nyala api <i>torch</i>), serta lingkungan terendam air (memakai <i>cold-shrink</i> + resin poliuretan seperti <b>CSJT</b>).</div>
+            </details>
+            <details class="quiz-details">
+              <summary>10. Sebutkan tiga parameter uji listrik utama beserta contoh nilainya (kelas 24 kV) menurut CENELEC HD 629.1, IEC 60502-4, IEEE 48, atau IEEE 404.</summary>
+              <div class="quiz-answer"><b>Jawaban:</b> (1) <b>AC Voltage Withstand</b> (54 kV/5 mnt pada RSTI 24 kV atau 55 kV/1 mnt pada PPS 3013), (2) <b>BIL / Impulse Withstand</b> (125 kV pada CSTI/CSTO &amp; RSTI 24 kV, atau 150 kV pada joint 24 kV PPS 3013), dan (3) <b>Partial Discharge (PD)</b> (&lt; 5 pC pada RSTI atau ≤ 3 pC pada 15 kV di PPS 3013).</div>
+            </details>
           </div>
         </section>
 
@@ -1947,6 +2465,21 @@
                   <td><b>IEC 60502-2</b></td>
                   <td>Kabel daya isolasi ter-ekstrusi &amp; perlengkapannya untuk tegangan 6 kV – 30 kV.</td>
                   <td>Persyaratan manufaktur &amp; tipe kabel TM.</td>
+                </tr>
+                <tr>
+                  <td><b>IEC 60502-4 / CENELEC HD 629.1</b></td>
+                  <td>IEC / European Committee for Electrotechnical Standardization</td>
+                  <td>Persyaratan uji tipe &amp; uji rutin laboratorium bagi aksesori kabel MV (terminasi &amp; joint).</td>
+                </tr>
+                <tr>
+                  <td><b>IEC 61238</b></td>
+                  <td>International Electrotechnical Commission</td>
+                  <td>Standar uji konektor kompresi &amp; konektor mekanis baut putus (<i>shear-bolt</i>) kabel daya.</td>
+                </tr>
+                <tr>
+                  <td><b>SPLN-D3.025</b></td>
+                  <td>PT PLN (Persero)</td>
+                  <td>Standar pengadaan &amp; spesifikasi kabel distribusi tegangan menengah 12/20 (24) kV di Indonesia.</td>
                 </tr>
                 <tr>
                   <td><b>IEC 61442</b></td>
@@ -1998,6 +2531,62 @@
               </tbody>
             </table>
           </div>
+        </section>
+
+        <!-- GLOSARIUM ISTILAH PENTING -->
+        <section id="glosarium" class="chapter-card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">Referensi Istilah Lapangan MV</span>
+              <h2 class="chapter-title" style="margin-top:4px;">📖 GLOSARIUM ISTILAH PENTING</h2>
+            </div>
+          </div>
+          <div class="glossary-grid">
+            <div class="glossary-item"><b>BIL (Basic Impulse Level)</b>Tingkat ketahanan isolasi peralatan atau aksesori kabel terhadap lonjakan tegangan impuls petir sesaat (dinyatakan dalam kV).</div>
+            <div class="glossary-item"><b>Cold-Shrink</b>Teknologi aksesori kabel menggunakan selongsong elastomer/silikon pra-regang di atas penyangga spiral (<i>holdout core</i>) yang menyusut rapat secara mekanis tanpa pemanasan.</div>
+            <div class="glossary-item"><b>Corona</b>Peluahan sebagian (<i>partial discharge</i>) yang terjadi di udara bebas, misalnya pada permukaan luar isolator atau sekitar konduktor bertegangan tinggi.</div>
+            <div class="glossary-item"><b>Creepage Distance (Jarak Rambat)</b>Jarak terpendek di sepanjang permukaan material isolasi padat antara bagian bertegangan dan bagian yang dibumikan.</div>
+            <div class="glossary-item"><b>ENS (Energy Not Supplied)</b>Energi listrik (dalam kWh) yang gagal disalurkan kepada pelanggan akibat terjadinya gangguan atau pemadaman jaringan.</div>
+            <div class="glossary-item"><b>Faraday Cage</b>Lapisan konduktif di dalam bodi konektor <i>separable</i> yang menyelubungi area sambungan baut untuk menetralkan &amp; meratakan medan listrik.</div>
+            <div class="glossary-item"><b>Heat-Shrink</b>Teknologi aksesori polimer <i>cross-linked</i> bermemori elastis yang menyusut ke diameter dan ketebalan desain pabrik saat dipanaskan dengan <i>torch / heat gun</i>.</div>
+            <div class="glossary-item"><b>KHA (Kuat Hantar Arus)</b>Kemampuan maksimum penghantar/kabel mengalirkan arus listrik terus-menerus tanpa melampaui batas suhu kerja insulasinya setelah faktor koreksi (<i>derating</i>).</div>
+            <div class="glossary-item"><b>Mastic / SRM (Stress Relief Material)</b>Pita atau bahan pengisi celah lentur untuk meratakan tangga potongan <i>semicon</i>, menghilangkan <i>void</i>, dan meratakan medan listrik.</div>
+            <div class="glossary-item"><b>Partial Discharge (PD)</b>Peluahan listrik lokal yang hanya menjembatani sebagian kecil isolasi, umumnya terjadi di dalam rongga udara (<i>void</i>) akibat pemasangan tidak rapat/terkontaminasi.</div>
+            <div class="glossary-item"><b>Push-On / Slip-On</b>Teknologi aksesori cetak pabrik berbahan elastomer yang langsung didorong masuk ke insulasi kabel dengan pelumas, mengandalkan presisi dimensi kabel.</div>
+            <div class="glossary-item"><b>Semicon (Semiconductive Screen)</b>Lapisan polimer konduktif di atas konduktor (<i>conductor screen</i>) dan di atas insulasi (<i>insulation screen</i>) agar medan listrik seragam di dalam insulasi utama.</div>
+            <div class="glossary-item"><b>Shear-Bolt Connector</b>Konektor mekanis yang bautnya dirancang patah pada nilai torsi kalibrasi pabrik sehingga menjamin kekencangan sambungan tanpa alat <i>crimping</i> hidrolik.</div>
+            <div class="glossary-item"><b>Stress Cone</b>Komponen pengendali medan listrik berbentuk kerucut (biasanya pada <i>cold-shrink / push-on</i>) yang membelokkan garis medan di tepi <i>semicon</i> secara bertahap (metode geometris).</div>
+            <div class="glossary-item"><b>Tracking</b>Terbentuknya jalur karbon konduktif permanen di permukaan isolasi akibat arus bocor dan percikan berulang, sering dipicu kotoran, kelembapan, atau luka gores.</div>
+            <div class="glossary-item"><b>Triple Point &amp; Void / XLPE</b><i>Triple Point</i>: titik temu insulasi utama, tepi <i>semicon</i>, dan udara/tabung aksesori. <i>Void</i>: gelembung udara mikroskopis penyebab PD. <i>XLPE</i>: material insulasi polimerik utama kabel MV modern.</div>
+          </div>
+        </section>
+
+        <!-- DAFTAR PUSTAKA -->
+        <section id="bibliografi" class="chapter-card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">Sumber Teknis &amp; Jurnal Acuan</span>
+              <h2 class="chapter-title" style="margin-top:4px;">📚 DAFTAR PUSTAKA (BIBLIOGRAFI)</h2>
+            </div>
+          </div>
+          <ol style="font-size:13px; line-height:1.65;">
+            <li><b>Analysis of Failed Cable Termination: Role of Workmanship and Electrical Stresses.</b> (Studi forensik laboratorium, uji EDS, ketebalan <i>heat-shrink</i>, &amp; simulasi FEM terminasi XLPE 33 kV; merujuk Eigner &amp; Semino, 2013, <i>IEEE Electr. Insul. Mag.</i> serta CIGRE TB 476, 2011).</li>
+            <li><b>Hongce Cables (Chi Liangce). (2026).</b> <i>Indonesia 20kV: Why It's Not 11kV — Cable Procurement Notes.</i> Zhejiang Hongce Cable Co., Ltd. (Acuan standar tegangan distribusi 20 kV Indonesia &amp; SPLN-D3.025).</li>
+            <li><b>Power and Cables. (2020).</b> <i>MV Cables | Electric Field &amp; Stress Control.</i> (Distribusi medan listrik kabel MV, <i>stress cone</i>, material impedansi khusus, dan <i>partial discharge</i>).</li>
+            <li><b>Power Solutions Hub. (2026).</b> <i>MV Cable Termination Types: Heat-Shrink, Cold-Shrink and Push-On Compared.</i> (Rumus medan listrik silinder koaksial, contoh 11 kV, kriteria &amp; matriks perbandingan teknologi).</li>
+            <li><b>PT Jembo Cable Company Tbk.</b> <i>Medium Voltage Cable Catalogue.</i> (Konstruksi N2XSY/NA2XSY &amp; N2XSEFGbY berdasarkan IEC/SNI IEC 60502-2, tabel KHA, radius tekuk minimum, dan faktor koreksi <i>derating</i>).</li>
+            <li><b>Rexel Utility.</b> <i>In-Line Cold Shrinkable Joints (CSJA) — Product Specification and Ordering Guide.</i> (Spesifikasi teknis <i>joint cold-shrink</i> 15–35 kV sesuai standar IEEE 404).</li>
+            <li><b>Ruiyang Group Northeast Cable Co., Ltd. (2026).</b> <i>Mastering the Invisible: Stress Control Technology in Cable Terminations.</i> (Prinsip fisika <i>triple point</i> dan 3 metode pengendalian stres).</li>
+            <li><b>Tangkawarouw, Y. E., Lendeng, S. W., Rondonuwu, A. R., Bijang, N. L., &amp; Noya, D. B. (2026).</b> <i>Analysis of 20 kV Underground Cable Network Implementation on SM3 Feeder, Tomohon Main Substation.</i> Jurnal Impresi Indonesia (JII), Vol. 5, No. 5, Politeknik Negeri Manado (SKTM vs SUTM, 1.560 kVA, pengurangan ENS 16.930 kWh/tahun).</li>
+            <li><b>TE Connectivity.</b> <i>Cable Joints: EPKJ Raychem 11–33 kV Jointing System for Straight and Transition Joints.</i></li>
+            <li><b>TE Connectivity.</b> <i>Energy Products Catalogue — Medium Voltage Cable Accessories.</i> (APKT, EPKT, CSTI/CSTO, RSTI/ELBC/RSES/RSSS/RPIT, RICS/RCAB, MXSU/CSJT; CENELEC HD 629.1, IEC 60502-4, IEEE 48).</li>
+            <li><b>TE Connectivity.</b> <i>Heat-shrinkable joints for screened plastic and rubber insulated cables for up to 36 kV</i> (Raychem Spesifikasi PPS 3013 / EPP 0119).</li>
+            <li><b>TE Connectivity.</b> <i>Jointing System MXSU — Product Selection Information.</i> (Tabel jendela diameter konduktor, insulasi, dan selubung MXSU hingga 36/42 kV).</li>
+            <li><b>TE Connectivity.</b> <i>Raychem Cold Shrink Resin Joints CSJT for Medium Voltage Cable up to 42 kV.</i></li>
+            <li><b>TE Connectivity.</b> <i>Raychem Heat-shrinkable Joint Sleeve Rayfit for Medium Voltage Joints up to 36 kV.</i></li>
+            <li><b>TE Connectivity. (2021).</b> <i>Raychem Medium Voltage Cable Accessories Installer Certification</i> (TN-BRO-3698-MVCA-CERTIFICATION-12/21-NAM-EN), North Carolina.</li>
+            <li><b>TE Connectivity.</b> <i>Raychem 15 kV Termination Installation Instructions</i> (<code>raychem.pdf</code> — penirusan insulasi, pelarut bebas minyak, aplikasi SRM, dan radius tekuk <i>R</i> = 10 × <i>D</i>).</li>
+          </ol>
         </section>
 
       </main>
