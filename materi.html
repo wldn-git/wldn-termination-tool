@@ -333,6 +333,160 @@
       font-weight: 700;
     }
 
+    .formula-intro {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .formula-case {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .formula-case-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .case-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--cyan);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .case-params {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .case-params {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .case-param-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    .case-param-box .param-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .case-param-box .param-val {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .case-steps {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .case-step {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 12.5px;
+    }
+
+    .case-step:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .case-step-label {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .case-step-math {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .case-step-result {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .case-step-result.warn {
+      color: var(--accent);
+    }
+
+    .case-compare {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .case-compare b {
+      color: var(--text);
+    }
+
+    .case-insight {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .case-insight b {
+      color: var(--text);
+    }
+
     .chapter-title {
       font-size: 20px;
       font-weight: 700;
@@ -791,8 +945,44 @@
     }
 
     [data-theme="light"] .formula-desc,
-    [data-theme="light"] .formula-legend {
+    [data-theme="light"] .formula-legend,
+    [data-theme="light"] .formula-intro,
+    [data-theme="light"] .case-param-box,
+    [data-theme="light"] .case-step-math,
+    [data-theme="light"] .case-compare,
+    [data-theme="light"] .case-insight {
       color: #334155;
+    }
+
+    [data-theme="light"] .formula-case-title,
+    [data-theme="light"] .case-step-result {
+      color: #0284C7;
+    }
+
+    [data-theme="light"] .case-step-result.warn {
+      color: #B45309;
+    }
+
+    [data-theme="light"] .case-tag {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: rgba(2, 132, 199, 0.25);
+      color: #0284C7;
+    }
+
+    [data-theme="light"] .case-compare {
+      background: rgba(2, 132, 199, 0.06);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    [data-theme="light"] .case-insight {
+      background: rgba(217, 119, 6, 0.08);
+    }
+
+    [data-theme="light"] .case-compare b,
+    [data-theme="light"] .case-insight b,
+    [data-theme="light"] .case-param-box .param-val,
+    [data-theme="light"] .case-step-label {
+      color: #0F172A;
     }
 
     [data-theme="light"] .section-h3 {
@@ -977,25 +1167,88 @@
           <div class="section-block">
             <div class="formula-card">
               <div class="formula-header">⚡ Formula Medan &amp; Stress Listrik (Electric Stress Distribution)</div>
+              <div class="formula-intro">
+                Pada kabel silindris koaksial, distribusi medan listrik di dalam isolasi <b>tidak seragam</b>. Garis gaya
+                listrik paling padat di permukaan konduktor (jari-jari kecil <b>r</b>) dan makin renggang menuju batas luar
+                isolasi (jari-jari besar <b>R</b>).
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-name">E<sub>max</sub> — Stress Tertinggi (Di Permukaan Konduktor)</div>
                   <div class="formula-expr">E<sub>max</sub> = V / (r × ln(R / r))</div>
-                  <div class="formula-desc">Stress listrik memuncak pada permukaan konduktor karena jari-jari (r) paling
-                    kecil.</div>
+                  <div class="formula-desc">Stress listrik memuncak pada permukaan konduktor (satuan <b>kV/mm</b>) karena
+                    jari-jari efektif <b>r</b> paling kecil.</div>
                 </div>
                 <div class="formula-item">
                   <div class="formula-name">E<sub>min</sub> — Stress Terendah (Di Luar Isolasi)</div>
                   <div class="formula-expr">E<sub>min</sub> = V / (R × ln(R / r))</div>
-                  <div class="formula-desc">Stress listrik terendah berada pada batas luar insulasi XLPE pada jari-jari
-                    (R).</div>
+                  <div class="formula-desc">Stress listrik terendah (satuan <b>kV/mm</b>) berada pada batas luar insulasi
+                    XLPE pada jari-jari <b>R</b>.</div>
                 </div>
               </div>
               <div class="formula-legend">
                 <span class="legend-badge">Keterangan Parameter:</span>
-                <span><b>r</b> = Radius Konduktor (mm)</span> •
-                <span><b>R</b> = Radius Luar Isolasi (mm)</span> •
-                <span><b>V</b> = Tegangan Fase-ke-Netral (kV)</span>
+                <span><b>V</b> = Tegangan Fase-ke-Netral = V<sub>L-L</sub> / √3 (kV)</span> •
+                <span><b>r</b> = Radius Efektif Konduktor + Conductor Screen (mm)</span> •
+                <span><b>R</b> = Radius Luar Isolasi XLPE = r + t (mm)</span> •
+                <span><b>E</b> = Stress Listrik (kV/mm)</span>
+              </div>
+
+              <div class="formula-case">
+                <div class="formula-case-title">
+                  📐 Contoh Perhitungan Realistis — Kasus Lapangan
+                  <span class="case-tag">Kabel XLPE 12/20 kV · 150 mm² (IEC 60502-2)</span>
+                </div>
+
+                <div class="case-params">
+                  <div class="case-param-box">
+                    <div class="param-label">Tegangan Fase-Netral (V)</div>
+                    <div class="param-val">11.55 kV</div>
+                    <div>Sistem 20 kV → 20 / √3 (bukan 20 kV)</div>
+                  </div>
+                  <div class="case-param-box">
+                    <div class="param-label">Radius Konduktor (r)</div>
+                    <div class="param-val">7.8 mm</div>
+                    <div>150 mm² Cu (Ø atas cond. screen ≈ 15.6 mm)</div>
+                  </div>
+                  <div class="case-param-box">
+                    <div class="param-label">Radius Luar Isolasi (R)</div>
+                    <div class="param-val">13.3 mm</div>
+                    <div>r + t = 7.8 + 5.5 mm (tebal XLPE 20 kV)</div>
+                  </div>
+                </div>
+
+                <div class="case-steps">
+                  <div class="case-step">
+                    <span class="case-step-label">1. Faktor Geometri ln(R / r)</span>
+                    <span class="case-step-math">ln(13.3 / 7.8) = ln(1.705) = <span class="case-step-result">0.5336</span></span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">2. Stress Tertinggi di Konduktor (E<sub>max</sub>)</span>
+                    <span class="case-step-math">11.55 / (7.8 × 0.5336) = 11.55 / 4.162 = <span class="case-step-result warn">2.77 kV/mm</span></span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">3. Stress Terendah di Luar Isolasi (E<sub>min</sub>)</span>
+                    <span class="case-step-math">11.55 / (13.3 × 0.5336) = 11.55 / 7.097 = <span class="case-step-result">1.63 kV/mm</span></span>
+                  </div>
+                  <div class="case-step">
+                    <span class="case-step-label">4. Rasio Ketidakseragaman (E<sub>max</sub> / E<sub>min</sub> = R / r)</span>
+                    <span class="case-step-math">2.77 / 1.63 = <span class="case-step-result warn">1.71×</span> (71% lebih tinggi di konduktor)</span>
+                  </div>
+                </div>
+
+                <div class="case-compare">
+                  <b>⚡ Perbandingan Kelas 35 kV (Kabel XLPE 20/35 kV · 150 mm², tebal isolasi t = 8.8 mm / AEIC CS8 100% IL):</b><br>
+                  Dengan <code>V = 35 / √3 = 20.21 kV</code>, <code>r = 7.8 mm</code>, dan <code>R = 7.8 + 8.8 = 16.6 mm</code>
+                  → <code>ln(16.6 / 7.8) = 0.7553</code>, diperoleh <b>E<sub>max</sub> = 3.43 kV/mm</b> dan
+                  <b>E<sub>min</sub> = 1.61 kV/mm</b> (rasio <b>2.13×</b> — lebih dari dua kali lipat di permukaan konduktor).
+                </div>
+
+                <div class="case-insight">
+                  <b>🔎 Evaluasi Keamanan &amp; Mengapa Ini Krusial bagi Jointer:</b><br>
+                  • <b>XLPE Utuh (Aman):</b> Kuat dielektrik XLPE murni berkisar <b>20–30 kV/mm</b> (batas desain kerja normal umumnya dijaga <b>&lt; 4–5 kV/mm</b>), sehingga E<sub>max</sub> 2.77 kV/mm (20 kV) maupun 3.43 kV/mm (35 kV) aman selama isolasi mulus tanpa cacat.<br>
+                  • <b>Bahaya Rongga Udara (Void) &amp; Goresan Pisau:</b> Kuat tembus udara hanya <b>≈ 3.0 kV/mm (puncak) / ≈ 2.1 kV/mm (rms)</b>. Artinya, pada sistem 20 kV maupun 35 kV, jika tertinggal <b>celah udara mikro, goresan pisau pada XLPE saat mengupas semicon, atau ujung tajam</b>, stress lokal langsung melampaui batas tembus udara → memicu <b>Partial Discharge (PD)</b> → <i>Electrical Treeing</i> → kegagalan terminasi/sambungan.
+                </div>
               </div>
             </div>
             <p><b>Implikasi Praktis:</b> Titik paling rawan tembus isolasi (breakdown) selalu di dekat konduktor. Oleh
