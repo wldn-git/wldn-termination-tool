@@ -942,13 +942,35 @@
         <div class="card-title">🧮 Pemilah Aksesoris Kit Kabel TM (Terminasi &amp; Jointing)</div>
 
         <div class="wizard-split">
-          <!-- LEFT COLUMN: STEPS 1 to 6 -->
+          <!-- LEFT COLUMN: MAKER FIRST + DYNAMIC STEPS -->
           <div>
-            <!-- Step 1: Type -->
+            <!-- Step 1: Maker / Pabrikan -->
+            <div style="margin-bottom:12px;">
+              <div
+                style="font-size:11px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
+                Langkah 1: Pilih Maker / Pabrikan Aksesoris</div>
+              <div class="grid-opts" id="optMaker"
+                style="grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));">
+                <div class="opt selected" onclick="selectOpt('maker', '3m', this)" data-val="3m">
+                  <b>3M Electrical</b>
+                  <span class="opt-desc">Cold Shrink QT-III / QT-II / QS-III</span>
+                </div>
+                <div class="opt" onclick="selectOpt('maker', 'raychem', this)" data-val="raychem">
+                  <b>TE Connectivity / Raychem</b>
+                  <span class="opt-desc">Heat Shrink IXSU/OXSU · MXSU · Cold Shrink</span>
+                </div>
+                <div class="opt" onclick="selectOpt('maker', 'prysmian', this)" data-val="prysmian">
+                  <b>Prysmian Group</b>
+                  <span class="opt-desc">ColdFit™ CDTI/CDTO · Elaspeed™</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Type -->
             <div style="margin-bottom:12px;">
               <div
                 style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 1: Jenis Aksesoris Kabel</div>
+                Langkah 2: Jenis Aksesoris Kabel</div>
               <div class="grid-opts" id="optCategory"
                 style="grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));">
                 <div class="opt selected" onclick="selectOpt('category', 'term_out', this)" data-val="term_out">
@@ -970,25 +992,25 @@
               </div>
             </div>
 
-            <!-- Step 2: Voltage -->
+            <!-- Step 3: Voltage -->
             <div style="margin-bottom:12px;">
               <div
                 style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 2: Tegangan Kerja (kV)</div>
+                Langkah 3: Tegangan Kerja (kV) <span class="step-na-badge" id="voltNABadge" style="display:none; margin-left:6px;">Disesuaikan Maker</span></div>
               <div class="grid-opts" id="optVoltage"
                 style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));">
-                <div class="opt" onclick="selectOpt('voltage', '12', this)"><b>12 kV (6/10 kV)</b></div>
-                <div class="opt selected" onclick="selectOpt('voltage', '24', this)"><b>24 kV (12/20 kV)</b><span
+                <div class="opt" onclick="selectOpt('voltage', '12', this)" data-val="12"><b>12 kV (6/10 kV)</b></div>
+                <div class="opt selected" onclick="selectOpt('voltage', '24', this)" data-val="24"><b>24 kV (12/20 kV)</b><span
                     class="opt-desc">Standar PLN</span></div>
-                <div class="opt" onclick="selectOpt('voltage', '36', this)"><b>36 kV (18/30 kV)</b></div>
+                <div class="opt" onclick="selectOpt('voltage', '36', this)" data-val="36"><b>36 kV (18/30 kV)</b></div>
               </div>
             </div>
 
-            <!-- Step 3: Conductor & Cores -->
+            <!-- Step 4: Conductor & Cores -->
             <div style="margin-bottom:12px;">
               <div
                 style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 3: Jumlah Core</div>
+                Langkah 4: Jumlah Core</div>
               <div class="grid-opts" id="optCores"
                 style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));">
                 <div class="opt selected" onclick="selectOpt('core', '3', this)" data-val="3"><b>3-Core Cable</b><span
@@ -998,11 +1020,11 @@
               </div>
             </div>
 
-            <!-- Step 4: Size -->
+            <!-- Step 5: Size -->
             <div style="margin-bottom:12px;">
               <div
                 style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 4: Penampang Konduktor (mm²)</div>
+                Langkah 5: Penampang Konduktor (mm²)</div>
               <div class="grid-opts" id="optSize" style="grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));">
                 <div class="opt" onclick="selectOpt('size', '35', this)" data-val="35" style="padding:6px; text-align:center;">
                   <b>35</b></div>
@@ -1025,52 +1047,139 @@
               </div>
             </div>
 
-            <!-- Step 5: Pollution Level -->
-            <div style="margin-bottom:12px;" id="pollutionContainer">
-              <div
-                style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 5: Tingkat Polusi (Outdoor Only) <span class="step-na-badge" id="polNABadge" style="display:none; margin-left:6px;">N/A — Khusus Outdoor</span></div>
-              <div class="grid-opts" id="optPollution"
-                style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));">
-                <div class="opt selected" onclick="selectOpt('pollution', 'light', this)" data-val="light"><b>Light</b><span
-                    class="opt-desc">2 Skirt (7620)</span></div>
-                <div class="opt" onclick="selectOpt('pollution', 'medium', this)" data-val="medium"><b>Medium</b><span class="opt-desc">4
-                    Skirt (7692)</span></div>
-                <div class="opt" onclick="selectOpt('pollution', 'heavy', this)" data-val="heavy"><b>Heavy</b><span class="opt-desc">8
-                    Skirt (7683)</span></div>
+            <!-- MAKER-SPECIFIC STEPS: 3M -->
+            <div id="makerSteps-3m">
+              <div style="margin-bottom:12px;" id="pollutionContainer">
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 6 (3M): Tingkat Polusi (Outdoor Only) <span class="step-na-badge" id="polNABadge" style="display:none; margin-left:6px;">N/A — Khusus Outdoor</span></div>
+                <div class="grid-opts" id="optPollution"
+                  style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('pollution', 'light', this)" data-val="light"><b>Light</b><span
+                      class="opt-desc">2 Skirt (7620)</span></div>
+                  <div class="opt" onclick="selectOpt('pollution', 'medium', this)" data-val="medium"><b>Medium</b><span class="opt-desc">4
+                      Skirt (7692)</span></div>
+                  <div class="opt" onclick="selectOpt('pollution', 'heavy', this)" data-val="heavy"><b>Heavy</b><span class="opt-desc">8
+                      Skirt (7683)</span></div>
+                </div>
+              </div>
+
+              <div>
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 7 (3M): Varian Khusus 3M Cold Shrink <span class="step-na-badge" id="m3NABadge" style="display:none; margin-left:6px;">Opsi Disesuaikan</span></div>
+                <div class="grid-opts" id="optM3Variant"
+                  style="grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('m3variant', '3g', this)" data-val="3g">
+                    <b>3G (w/ Ground)</b>
+                    <span class="opt-desc">Standar 3-core</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('m3variant', '3w', this)" data-val="3w">
+                    <b>3W (no Ground)</b>
+                    <span class="opt-desc">Kubikel rapat</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('m3variant', 'rjs', this)" data-val="rjs">
+                    <b>RJS (Cabinet)</b>
+                    <span class="opt-desc">Re-jacketing</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('m3variant', 'inv', this)" data-val="inv">
+                    <b>INV (Inverted)</b>
+                    <span class="opt-desc">Kabel menggantung</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('m3variant', 'ti', this)" data-val="ti">
+                    <b>TI (Top Insulator)</b>
+                    <span class="opt-desc">Pelindung tupai</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('m3variant', 'hsg', this)" data-val="hsg">
+                    <b>HSG (High Fault)</b>
+                    <span class="opt-desc">Grounding tinggi</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Step 6: 3M Sub-Variant Model -->
-            <div>
-              <div
-                style="font-size:11px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
-                Langkah 6: Varian Khusus 3M Cold Shrink <span class="step-na-badge" id="m3NABadge" style="display:none; margin-left:6px;">Opsi Disesuaikan</span></div>
-              <div class="grid-opts" id="optM3Variant"
-                style="grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));">
-                <div class="opt selected" onclick="selectOpt('m3variant', '3g', this)" data-val="3g">
-                  <b>3G (w/ Ground)</b>
-                  <span class="opt-desc">Standar 3-core</span>
+            <!-- MAKER-SPECIFIC STEPS: TE CONNECTIVITY / RAYCHEM -->
+            <div id="makerSteps-raychem" style="display:none;">
+              <div style="margin-bottom:12px;">
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 6 (Raychem): Teknologi &amp; Seri Sistem <span class="step-na-badge" id="rayTechBadge" style="display:none; margin-left:6px;">Opsi Disesuaikan</span></div>
+                <div class="grid-opts" id="optRayTech"
+                  style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('rayTech', 'heat', this)" data-val="heat">
+                    <b>Heat-Shrink Standar</b>
+                    <span class="opt-desc">IXSU/OXSU-F · MXSU · EPKJ</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('rayTech', 'heat_hvot', this)" data-val="heat_hvot">
+                    <b>Heat-Shrink HVOT / Rayfit</b>
+                    <span class="opt-desc">APKT/EPKT · Rayfit 3-Layer</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('rayTech', 'cold', this)" data-val="cold">
+                    <b>Cold-Shrink Silicone</b>
+                    <span class="opt-desc">CSTI/CSTO (≤24kV) · CSJA/CSJT</span>
+                  </div>
                 </div>
-                <div class="opt" onclick="selectOpt('m3variant', '3w', this)" data-val="3w">
-                  <b>3W (no Ground)</b>
-                  <span class="opt-desc">Kubikel rapat</span>
+              </div>
+
+              <div>
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 7 (Raychem): Pelindung Kabel &amp; Konektor</div>
+                <div class="grid-opts" id="optRayOpt"
+                  style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('rayOpt', 'tape', this)" data-val="tape">
+                    <b>Copper Tape / Unarmoured</b>
+                    <span class="opt-desc">Solderless Roll Spring</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('rayOpt', 'armour', this)" data-val="armour">
+                    <b>Armoured (DSTA / SWA)</b>
+                    <span class="opt-desc">+ Armour &amp; Grounding Kit</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('rayOpt', 'shearbolt', this)" data-val="shearbolt">
+                    <b>+ Shear-Bolt Connector</b>
+                    <span class="opt-desc">BSM/BSSU (IEC 61238)</span>
+                  </div>
                 </div>
-                <div class="opt" onclick="selectOpt('m3variant', 'rjs', this)" data-val="rjs">
-                  <b>RJS (Cabinet)</b>
-                  <span class="opt-desc">Re-jacketing</span>
+              </div>
+            </div>
+
+            <!-- MAKER-SPECIFIC STEPS: PRYSMIAN -->
+            <div id="makerSteps-prysmian" style="display:none;">
+              <div style="margin-bottom:12px;">
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 6 (Prysmian): Seri Sistem Produk <span class="step-na-badge" id="prysSeriesBadge" style="display:none; margin-left:6px;">Opsi Disesuaikan</span></div>
+                <div class="grid-opts" id="optPrysSeries"
+                  style="grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('prysSeries', 'coldfit', this)" data-val="coldfit">
+                    <b>ColdFit™ Cold Shrink</b>
+                    <span class="opt-desc">Terminasi CDTI / CDTO</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('prysSeries', 'elaspeed', this)" data-val="elaspeed">
+                    <b>Elaspeed™ EPDM</b>
+                    <span class="opt-desc">Jointing EJ / TJ</span>
+                  </div>
                 </div>
-                <div class="opt" onclick="selectOpt('m3variant', 'inv', this)" data-val="inv">
-                  <b>INV (Inverted)</b>
-                  <span class="opt-desc">Kabel menggantung</span>
-                </div>
-                <div class="opt" onclick="selectOpt('m3variant', 'ti', this)" data-val="ti">
-                  <b>TI (Top Insulator)</b>
-                  <span class="opt-desc">Pelindung tupai</span>
-                </div>
-                <div class="opt" onclick="selectOpt('m3variant', 'hsg', this)" data-val="hsg">
-                  <b>HSG (High Fault)</b>
-                  <span class="opt-desc">Grounding tinggi</span>
+              </div>
+
+              <div>
+                <div
+                  style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">
+                  Langkah 7 (Prysmian): Opsi Lug &amp; Earthing</div>
+                <div class="grid-opts" id="optPrysOpt"
+                  style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
+                  <div class="opt selected" onclick="selectOpt('prysOpt', 'std', this)" data-val="std">
+                    <b>Standar (Tanpa Lug)</b>
+                    <span class="opt-desc">Kit dasar Cu / Al</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('prysOpt', 'alsb', this)" data-val="alsb">
+                    <b>+ Shear-Bolt Lug (ALSB)</b>
+                    <span class="opt-desc">Mechanical Range-Taking</span>
+                  </div>
+                  <div class="opt" onclick="selectOpt('prysOpt', 'armour', this)" data-val="armour">
+                    <b>+ Armour Earth Kit</b>
+                    <span class="opt-desc">Kabel DSTA / SWA</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1079,27 +1188,19 @@
           <!-- RIGHT COLUMN: STICKY RESULT CARD -->
           <div>
             <div class="result-card" id="resultBox">
-              <div
+              <div id="resMakerLabel"
                 style="font-family:var(--mono); font-size:10.5px; color:var(--ok); text-transform:uppercase; margin-bottom:4px;">
-                Rekomendasi Kode Kit Presisi</div>
+                Rekomendasi Kode Kit Presisi — 3M Electrical</div>
               <div class="kit-code" id="resKitCode">3M Cold Shrink QT-III 7695-S-4-3G</div>
 
               <div class="meta-grid">
                 <div class="meta-item">
-                  <span class="lbl">3M QT-III Cold Shrink</span>
-                  <span class="val" id="res3M">3M Cold Shrink QT-III 7695-S-4-3G</span>
+                  <span class="lbl" id="lblPrimary">3M QT-III Cold Shrink</span>
+                  <span class="val" id="resPrimary">3M Cold Shrink QT-III 7695-S-4-3G</span>
                 </div>
                 <div class="meta-item">
-                  <span class="lbl">3M QT-II Hybrid/Shearbolt</span>
-                  <span class="val" id="res3MQT2">3M QT-II (K) 6S-32S</span>
-                </div>
-                <div class="meta-item">
-                  <span class="lbl">Raychem Heat Shrink</span>
-                  <span class="val" id="resRaychem">OXSU-F 5331</span>
-                </div>
-                <div class="meta-item">
-                  <span class="lbl">Prysmian ColdFit™</span>
-                  <span class="val" id="resPrysmian">CDTO-3C-24-F</span>
+                  <span class="lbl" id="lblSecondary">3M QT-II Hybrid/Shearbolt</span>
+                  <span class="val" id="resSecondary">3M QT-II (K) 6S-32S</span>
                 </div>
                 <div class="meta-item">
                   <span class="lbl">Insulation O.D.</span>
@@ -1113,6 +1214,10 @@
                   <span class="lbl">Stress Control Technology</span>
                   <span class="val" id="resTech" style="text-align:left; font-size:11px; margin-top:2px;">High-K Stress
                     Tube + SRM Mastic</span>
+                </div>
+                <div class="meta-item" style="flex-direction:column; align-items:flex-start;">
+                  <span class="lbl">Alternatif Maker Lain</span>
+                  <span class="val" id="resCrossRef" style="text-align:left; font-size:11px; margin-top:2px; line-height:1.5;">Raychem: - | Prysmian: -</span>
                 </div>
               </div>
             </div>
@@ -1788,103 +1893,173 @@
     }
 
     const selectionState = {
+      maker: '3m',
       category: 'term_out',
       voltage: '24',
       core: '3',
       size: '150',
       pollution: 'light',
-      m3variant: '3g'
+      m3variant: '3g',
+      rayTech: 'heat',
+      rayOpt: 'tape',
+      prysSeries: 'coldfit',
+      prysOpt: 'std'
     };
 
-    
+    function syncOptSelection(containerId, stateKey, fallbackVal) {
+      const opts = document.querySelectorAll(`#${containerId} .opt`);
+      const currentEl = document.querySelector(`#${containerId} .opt[data-val="${selectionState[stateKey]}"]`);
+      if (currentEl && currentEl.classList.contains('disabled')) {
+        selectionState[stateKey] = fallbackVal;
+        opts.forEach(opt => {
+          opt.classList.toggle('selected', opt.getAttribute('data-val') === fallbackVal);
+        });
+      }
+    }
+
     function updateStepAvailability() {
-      const { category, voltage, core, size, pollution, m3variant } = selectionState;
+      const { maker, category, core } = selectionState;
       const isOutdoor = category === 'term_out';
       const isIndoor = category === 'term_in';
+      const isTerm = category.startsWith('term');
       const isJointing = category.startsWith('joint');
       const is3Core = core === '3';
       const is1Core = core === '1';
 
-      // 1. LANGKAH 5: TINGKAT POLUSI (OUTDOOR ONLY)
-      const polOpts = document.querySelectorAll('#optPollution .opt');
-      const polBadge = document.getElementById('polNABadge');
+      // Tampilkan panel langkah khusus sesuai maker terpilih
+      const panel3m = document.getElementById('makerSteps-3m');
+      const panelRay = document.getElementById('makerSteps-raychem');
+      const panelPrys = document.getElementById('makerSteps-prysmian');
+      if (panel3m) panel3m.style.display = maker === '3m' ? 'block' : 'none';
+      if (panelRay) panelRay.style.display = maker === 'raychem' ? 'block' : 'none';
+      if (panelPrys) panelPrys.style.display = maker === 'prysmian' ? 'block' : 'none';
 
-      if (!isOutdoor) {
-        polOpts.forEach(opt => opt.classList.add('disabled'));
-        if (polBadge) polBadge.style.display = 'inline-block';
-      } else {
-        polOpts.forEach(opt => opt.classList.remove('disabled'));
-        if (polBadge) polBadge.style.display = 'none';
+      // 1. ATURAN KHUSUS MAKER PADA LANGKAH 6 & 7
+      if (maker === '3m') {
+        const polOpts = document.querySelectorAll('#optPollution .opt');
+        const polBadge = document.getElementById('polNABadge');
+        if (!isOutdoor) {
+          polOpts.forEach(opt => opt.classList.add('disabled'));
+          if (polBadge) polBadge.style.display = 'inline-block';
+        } else {
+          polOpts.forEach(opt => opt.classList.remove('disabled'));
+          if (polBadge) polBadge.style.display = 'none';
+        }
+
+        const m3Opts = document.querySelectorAll('#optM3Variant .opt');
+        const m3Badge = document.getElementById('m3NABadge');
+        const validVariants = [];
+        let anyM3Disabled = false;
+
+        m3Opts.forEach(opt => {
+          const val = opt.getAttribute('data-val');
+          let isValid = true;
+          if (isJointing) {
+            isValid = false;
+          } else {
+            if ((val === '3g' || val === '3w') && !is3Core) isValid = false;
+            if ((val === 'inv' || val === 'ti') && !isOutdoor) isValid = false;
+          }
+          if (!isValid) {
+            opt.classList.add('disabled');
+            opt.classList.remove('selected');
+            anyM3Disabled = true;
+          } else {
+            opt.classList.remove('disabled');
+            validVariants.push(val);
+          }
+        });
+
+        if (m3Badge) {
+          m3Badge.style.display = anyM3Disabled ? 'inline-block' : 'none';
+          m3Badge.textContent = isJointing ? 'N/A — Khusus Terminasi' : 'Opsi Disesuaikan';
+        }
+        if (validVariants.length > 0) {
+          const fallbackM3 = validVariants.includes('hsg') ? 'hsg' : (validVariants[0] || 'rjs');
+          syncOptSelection('optM3Variant', 'm3variant', fallbackM3);
+        }
+      } else if (maker === 'raychem') {
+        const rayTechOpts = document.querySelectorAll('#optRayTech .opt');
+        const rayBadge = document.getElementById('rayTechBadge');
+        let anyRayDisabled = false;
+        const validRayTech = [];
+
+        rayTechOpts.forEach(opt => {
+          const val = opt.getAttribute('data-val');
+          let isValid = true;
+          if (category === 'joint_trans' && val === 'cold') {
+            isValid = false; // Transisi XLPE-PILC memakai EPKJ / RVS heat-shrink
+          }
+          if (!isValid) {
+            opt.classList.add('disabled');
+            opt.classList.remove('selected');
+            anyRayDisabled = true;
+          } else {
+            opt.classList.remove('disabled');
+            validRayTech.push(val);
+          }
+        });
+        if (rayBadge) rayBadge.style.display = anyRayDisabled ? 'inline-block' : 'none';
+        syncOptSelection('optRayTech', 'rayTech', validRayTech[0] || 'heat');
+      } else if (maker === 'prysmian') {
+        const prysOpts = document.querySelectorAll('#optPrysSeries .opt');
+        const prysBadge = document.getElementById('prysSeriesBadge');
+        let anyPrysDisabled = false;
+        const validPrys = [];
+
+        prysOpts.forEach(opt => {
+          const val = opt.getAttribute('data-val');
+          const isValid = isTerm ? val === 'coldfit' : val === 'elaspeed';
+          if (!isValid) {
+            opt.classList.add('disabled');
+            opt.classList.remove('selected');
+            anyPrysDisabled = true;
+          } else {
+            opt.classList.remove('disabled');
+            validPrys.push(val);
+          }
+        });
+        if (prysBadge) prysBadge.style.display = anyPrysDisabled ? 'inline-block' : 'none';
+        syncOptSelection('optPrysSeries', 'prysSeries', validPrys[0] || (isTerm ? 'coldfit' : 'elaspeed'));
       }
 
-      // 2. LANGKAH 6: VARIAN KHUSUS 3M COLD SHRINK
-      const m3Opts = document.querySelectorAll('#optM3Variant .opt');
-      const m3Badge = document.getElementById('m3NABadge');
-      let validVariants = [];
-      let anyM3Disabled = false;
+      // 2. LANGKAH 3: TEGANGAN KERJA (KV) AVAILABILITY FILTER PER MAKER
+      const voltOpts = document.querySelectorAll('#optVoltage .opt');
+      const voltBadge = document.getElementById('voltNABadge');
+      const validVolts = [];
+      let anyVoltDisabled = false;
 
-      m3Opts.forEach(opt => {
-        const val = opt.getAttribute('data-val');
+      voltOpts.forEach(opt => {
+        const vVal = opt.getAttribute('data-val');
         let isValid = true;
-
-        if (val === '3g' || val === '3w') {
-          // 3G (w/ Ground) and 3W (no Ground) are ONLY valid for 3-Core cables!
-          if (!is3Core) isValid = false;
+        // Raychem Cold-Shrink CSTI/CSTO dibatasi hingga 24 kV
+        if (maker === 'raychem' && selectionState.rayTech === 'cold' && isTerm && vVal === '36') {
+          isValid = false;
         }
-
-        if (val === 'inv' || val === 'ti') {
-          // INV (Inverted) and TI (Top Insulator) are ONLY valid for Outdoor Terminations!
-          if (!isOutdoor) isValid = false;
-        }
-
-        if (val === 'rjs') {
-          // RJS Re-jacketing is for 3-Core or Armored Cables / Cabinet
-          if (is1Core && isIndoor) isValid = true;
-        }
-
-        if (val === 'hsg') {
-          // HSG (High Fault Grounding) is for high-fault grounding outdoor/indoor
-          isValid = true;
-        }
-
         if (!isValid) {
           opt.classList.add('disabled');
           opt.classList.remove('selected');
-          anyM3Disabled = true;
+          anyVoltDisabled = true;
         } else {
           opt.classList.remove('disabled');
-          validVariants.push(val);
+          validVolts.push(vVal);
         }
       });
+      if (voltBadge) voltBadge.style.display = anyVoltDisabled ? 'inline-block' : 'none';
+      syncOptSelection('optVoltage', 'voltage', validVolts.includes('24') ? '24' : (validVolts[0] || '24'));
 
-      if (m3Badge) {
-        m3Badge.style.display = anyM3Disabled ? 'inline-block' : 'none';
-      }
-
-      // Auto-switch to first valid variant if currently selected variant gets disabled/frozen
-      const currentM3El = document.querySelector(`#optM3Variant .opt[data-val="${m3variant}"]`);
-      if (currentM3El && currentM3El.classList.contains('disabled')) {
-        const fallbackM3 = validVariants.includes('hsg') ? 'hsg' : (validVariants[0] || 'rjs');
-        selectionState.m3variant = fallbackM3;
-        document.querySelectorAll('#optM3Variant .opt').forEach(opt => {
-          if (opt.getAttribute('data-val') === fallbackM3) {
-            opt.classList.add('selected');
-          } else {
-            opt.classList.remove('selected');
-          }
-        });
-      }
-
-      // 3. LANGKAH 4: PENAMPANG KONDUKTOR (MM²) AVAILABILITY FILTER
+      // 3. LANGKAH 5: PENAMPANG KONDUKTOR (MM²) AVAILABILITY FILTER PER MAKER
+      const activeVoltage = selectionState.voltage;
       const sizeOpts = document.querySelectorAll('#optSize .opt');
-      let validSizes = [];
+      const validSizes = [];
 
       sizeOpts.forEach(opt => {
-        const szVal = parseInt(opt.getAttribute('data-val') || opt.innerText.trim());
+        const szVal = parseInt(opt.getAttribute('data-val') || opt.innerText.trim(), 10);
         let isValid = true;
 
-        if (voltage === '36' && szVal < 35) isValid = false;
-        if (voltage === '24' && is3Core && szVal < 25) isValid = false;
+        if (maker === 'raychem' && activeVoltage === '36' && szVal < 50) {
+          isValid = false; // Katalog Raychem 36 kV dimulai dari 50 mm²
+        }
 
         if (!isValid) {
           opt.classList.add('disabled');
@@ -1895,19 +2070,7 @@
         }
       });
 
-      // Auto-switch to first valid size if current size is disabled
-      const currentSizeEl = document.querySelector(`#optSize .opt[data-val="${size}"]`);
-      if (currentSizeEl && currentSizeEl.classList.contains('disabled')) {
-        const fallbackSize = validSizes[0] || '150';
-        selectionState.size = fallbackSize;
-        document.querySelectorAll('#optSize .opt').forEach(opt => {
-          if (opt.getAttribute('data-val') === fallbackSize) {
-            opt.classList.add('selected');
-          } else {
-            opt.classList.remove('selected');
-          }
-        });
-      }
+      syncOptSelection('optSize', 'size', validSizes[0] || '50');
     }
 
     function selectOpt(group, val, el) {
@@ -2079,42 +2242,28 @@
 
     function updateKitResult() {
       updateStepAvailability();
-      const { category, voltage, core, size, pollution, m3variant } = selectionState;
-      const szNum = parseInt(size);
+      const { maker, category, voltage, core, size, pollution, m3variant, rayTech, rayOpt, prysSeries, prysOpt } = selectionState;
+      const szNum = parseInt(size, 10);
       const coreTypeKey = core === '1' ? 'single' : 'three';
 
-      let code3M = '', codeRay = '', codePrys = '', odDisp = '18.3–32.8 mm', cutback = '520 mm', tech = 'High-K Stress Control Tube + SRM Mastic';
+      let code3M = '', code3MQT2 = '', codeRay = '', codePrys = '';
+      let od3M = '18.3–32.8 mm', odRay = '18.3–32.8 mm', odPrys = '19.0–33.0 mm';
+      let cutback = '520 mm';
+      let tech3M = 'Integrated Stress Control Tube + Cold Shrink Silicone';
+      let techRay = 'High-K Heat-Shrink Stress Control Tube + SRM Mastic';
+      let techPrys = 'ColdFit™ Elastomer Body + Integrated Geometric Stress Cone';
 
       if (category.startsWith('term')) {
-        // TERMINATION LOOKUP
         const isIndoor = category === 'term_in';
+        const isOutdoor = !isIndoor;
 
-        // 1. Raychem Lookup
-        const rayV = RAYCHEM_DB[voltage] ? RAYCHEM_DB[voltage][coreTypeKey] : null;
-        if (rayV) {
-          const match = rayV.find(r => szNum >= r.min && szNum <= r.max) || rayV[rayV.length - 1];
-          codeRay = `Raychem ${isIndoor ? match.in : match.out}`;
-          odDisp = match.od;
-        } else {
-          codeRay = `Raychem HVT-Z-${voltage}kV-${size}`;
-        }
-
-        // 2. Prysmian Lookup
-        const prysV = PRYSMIAN_DB[voltage] ? PRYSMIAN_DB[voltage][coreTypeKey] : null;
-        if (prysV) {
-          const match = prysV.find(r => szNum >= r.min && szNum <= r.max) || prysV[prysV.length - 1];
-          codePrys = `Prysmian ColdFit™ ${isIndoor ? match.in : match.out}`;
-        } else {
-          codePrys = `Prysmian ColdFit™ CDTI-${core}C-${voltage}`;
-        }
-
-        // 3. 3M Exact Sub-Variant Lookup Engine (PDF Verified)
+        // 1. 3M Lookup (QT-III & QT-II)
         const m3V = MM3_DB[voltage] ? MM3_DB[voltage][coreTypeKey] : null;
         if (m3V) {
-          const match = m3V.find(r => szNum >= r.min && szNum <= r.max) || m3V[m3V.length - 1];
-          let baseCode = isIndoor ? match.in : (pollution === 'light' ? match.out_light : (pollution === 'heavy' ? match.out_heavy : match.out_med));
+          const match3M = m3V.find(r => szNum >= r.min && szNum <= r.max) || m3V[m3V.length - 1];
+          od3M = match3M.od;
+          let baseCode = isIndoor ? match3M.in : (pollution === 'light' ? match3M.out_light : (pollution === 'heavy' ? match3M.out_heavy : match3M.out_med));
 
-          // Apply 3M Sub-Variant Suffix (3G, 3W, RJS, INV, TI, HSG)
           if (m3variant === 'rjs') {
             baseCode = baseCode.replace('-3G', '-3-RJS').replace('-3W', '-3-RJS');
             if (!baseCode.includes('-3-RJS')) baseCode += '-3-RJS';
@@ -2129,108 +2278,11 @@
           } else if (m3variant === '3g' && core === '3') {
             baseCode = baseCode.replace('-3W', '-3G');
           }
-
           code3M = `3M Cold Shrink QT-III ${baseCode}`;
         } else {
           code3M = `3M Cold Shrink QT-III 7695-S-${core}-${m3variant.toUpperCase()}`;
         }
 
-        cutback = `${szNum > 120 ? '550' : '480'} mm`;
-        tech = 'Integrated Stress Control Tube + Cold Shrink Silicone';
-      } else {
-        // JOINTING (SPLICING) LOOKUP ENGINE - Cross-Checked with 3M Excel Catalogs
-        const isStraight = category === 'joint_straight';
-
-        if (isStraight) {
-          if (voltage === '12') {
-            if (core === '1') {
-              if (szNum <= 95) {
-                code3M = "3M Cold Shrink QS-III 5513A (12/15 kV)";
-                odDisp = "17.8–27.4 mm";
-              } else if (szNum <= 300) {
-                code3M = "3M Cold Shrink QS 2000E 93-AS620-1 (12/15 kV)";
-                odDisp = "19.1–36.8 mm";
-              } else {
-                code3M = "3M Cold Shrink QS 2000E 93-AS630-1 (12/15 kV)";
-                odDisp = "33.4–67.6 mm";
-              }
-              codeRay = `Raychem MXSU-3131 (${size} mm² Inline 12kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-1C-12`;
-            } else {
-              if (szNum <= 300) {
-                code3M = "3M Cold Shrink QS 2000E 93-AS700S-X-RPM (3-Core 12kV)";
-                odDisp = "19.0–38.0 mm (Outer Dia: 60–91 mm)";
-              } else {
-                code3M = "3M Cold Shrink QS 2000E 93-AS630S-1 (3-Core 12kV)";
-                odDisp = "33.4–67.6 mm";
-              }
-              codeRay = `Raychem MXSU-3331 (${size} mm² 3-Core 12kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-3C-12`;
-            }
-          } else if (voltage === '24') {
-            if (core === '1') {
-              if (szNum <= 300) {
-                code3M = "3M Cold Shrink QS 2000E 93-AS620-1 (24 kV)";
-                odDisp = "19.1–36.8 mm";
-              } else {
-                code3M = "3M Cold Shrink QS 2000E 93-AS630-1 (24 kV)";
-                odDisp = "33.4–67.6 mm";
-              }
-              codeRay = `Raychem MXSU-5131 (${size} mm² Inline 24kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-1C-24`;
-            } else {
-              if (szNum <= 300) {
-                code3M = "3M Cold Shrink QS 2000E 93-AS700S-X-RPM / 93-AS620S-1 (24 kV)";
-                odDisp = "19.0–38.0 mm (Outer Dia: 60–91 mm)";
-              } else {
-                code3M = "3M Cold Shrink QS 2000E 93-AS630S-1 (24 kV)";
-                odDisp = "33.4–67.6 mm";
-              }
-              codeRay = `Raychem MXSU-5331 (${size} mm² 3-Core 24kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-3C-24`;
-            }
-          } else {
-            // 36 kV Class
-            if (core === '1') {
-              if (szNum <= 185) {
-                code3M = "3M Cold Shrink QS-III 5467A (35 kV / 250 kV BIL)";
-                odDisp = "27.2–43.2 mm (1.07–1.70 in)";
-              } else {
-                code3M = "3M Cold Shrink QS-III 5468A (35 kV / 250 kV BIL)";
-                odDisp = "33.4–53.8 mm (1.31–2.12 in)";
-              }
-              codeRay = `Raychem MXSU-6141 (${size} mm² Inline 36kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-1C-36`;
-            } else {
-              code3M = `3M Cold Shrink QS-III 5467A-3C (35 kV 3-Core)`;
-              codeRay = `Raychem MXSU-6341 (${size} mm² 3-Core 36kV)`;
-              codePrys = `Prysmian Elaspeed Joint EJ-3C-36`;
-              odDisp = "27.2–43.2 mm per Core";
-            }
-          }
-          tech = 'Integrated Cold Shrink Splice Body (Silicon 3-Layer) + Mechanical Shear Bolt / Crimp Connector';
-        } else {
-          // Transition Joint XLPE-PILC
-          if (core === '1') {
-            code3M = "3M Cold Shrink QS 2000E 94-FC630-1-SP (Transition Splice Single Core)";
-            codeRay = `Raychem RVS-1-${szNum > 150 ? '5141' : '5131'} (XLPE to PILC)`;
-            codePrys = `Prysmian Elaspeed Transition Splice TJ-1C-${voltage}`;
-          } else {
-            code3M = "3M Cold Shrink QS 2000E 94-FV635-3-SP / 5520-3C-TR (Transition 3-Core)";
-            codeRay = `Raychem RVS-3-${szNum > 150 ? '5341' : '5331'} (XLPE to PILC)`;
-            codePrys = `Prysmian Elaspeed Transition Splice TJ-3C-${voltage}`;
-          }
-          tech = 'Oil-Resistant Mastic Barrier + Cold Shrink Transition Sleeve + Resin Outer Protection';
-          odDisp = `Sesuai Spesifikasi Kabel XLPE/PILC ${size} mm²`;
-        }
-        cutback = `${szNum > 120 ? '750' : '650'} mm`;
-        odDisp = `Sesuai Spesifikasi Kabel ${size} mm²`;
-      }
-
-      // 4. 3M QT-II Series Lookup (PDF Catalog Verified)
-      let code3MQT2 = '';
-      if (category.startsWith('term')) {
-        const isIndoor = category === 'term_in';
         const qt2V = QT2_DB[voltage] ? QT2_DB[voltage][coreTypeKey] : null;
         if (qt2V) {
           const matchQT2 = qt2V.find(r => szNum >= r.min && szNum <= r.max) || qt2V[qt2V.length - 1];
@@ -2238,19 +2290,210 @@
         } else {
           code3MQT2 = `3M QT-II (K) 6S-${voltage}kV`;
         }
+
+        // 2. Raychem Lookup (Heat-Shrink IXSU/OXSU, HVOT APKT/EPKT, atau Cold-Shrink CSTI/CSTO)
+        const rayV = RAYCHEM_DB[voltage] ? RAYCHEM_DB[voltage][coreTypeKey] : null;
+        const rayMatch = rayV ? (rayV.find(r => szNum >= r.min && szNum <= r.max) || rayV[rayV.length - 1]) : null;
+        if (rayMatch) odRay = rayMatch.od;
+
+        const rayVoltCode = voltage === '12' ? '17' : voltage;
+        const raySizeLetter = szNum <= 70 ? 'B' : (szNum <= 240 ? 'C' : 'D');
+        if (rayTech === 'cold') {
+          codeRay = `Raychem ${isIndoor ? 'CSTI' : 'CSTO'}-${core}C-${voltage}-${raySizeLetter}`;
+          techRay = 'Cold-Shrink Silicone Body + Extended Integrated Stress Cone';
+        } else if (rayTech === 'heat_hvot') {
+          const apktSeries = voltage === '36' ? 'APKT' : 'EPKT';
+          codeRay = `Raychem ${apktSeries}-${rayVoltCode}${raySizeLetter} ${core}X ${isOutdoor ? 'O-H3-T' : 'I-H1-T'}`;
+          techRay = 'HVOT Anti-Tracking Tube + Non-Linear Stress Control + Void-Filler SRM';
+        } else {
+          codeRay = rayMatch ? `Raychem ${isIndoor ? rayMatch.in : rayMatch.out}` : `Raychem HVT-Z-${voltage}kV-${size}`;
+        }
+        if (rayOpt === 'armour') codeRay += ' (+ Armour & Earth Kit)';
+        if (rayOpt === 'shearbolt') codeRay += ' (+ Shear-Bolt BSM/BSSU)';
+
+        // 3. Prysmian Lookup (ColdFit™)
+        const prysV = PRYSMIAN_DB[voltage] ? PRYSMIAN_DB[voltage][coreTypeKey] : null;
+        if (prysV) {
+          const prysMatch = prysV.find(r => szNum >= r.min && szNum <= r.max) || prysV[prysV.length - 1];
+          codePrys = `Prysmian ColdFit™ ${isIndoor ? prysMatch.in : prysMatch.out}`;
+          odPrys = prysMatch.od;
+        } else {
+          codePrys = `Prysmian ColdFit™ ${isIndoor ? 'CDTI' : 'CDTO'}-${core}C-${voltage}`;
+        }
+        if (prysOpt === 'alsb') codePrys += ' (+ Shear-Bolt ALSB)';
+        if (prysOpt === 'armour') codePrys += ' (+ Armour Earth Kit)';
+
+        cutback = `${szNum > 120 ? '550' : '480'} mm`;
       } else {
-        code3MQT2 = `3M QS 2000E 93-AS${core === '3' ? '700S-X-RPM' : '620-1'}`;
+        // JOINTING (SPLICING) LOOKUP ENGINE
+        const isStraight = category === 'joint_straight';
+        const raySizeLetter = szNum <= 95 ? 'B' : (szNum <= 240 ? 'C' : 'D');
+
+        if (isStraight) {
+          if (voltage === '12') {
+            if (core === '1') {
+              if (szNum <= 95) {
+                code3M = "3M Cold Shrink QS-III 5513A (12/15 kV)";
+                od3M = "17.8–27.4 mm";
+              } else if (szNum <= 300) {
+                code3M = "3M Cold Shrink QS 2000E 93-AS620-1 (12/15 kV)";
+                od3M = "19.1–36.8 mm";
+              } else {
+                code3M = "3M Cold Shrink QS 2000E 93-AS630-1 (12/15 kV)";
+                od3M = "33.4–67.6 mm";
+              }
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJT-15D/1XU-1XU (${size} mm² Resin Cold-Shrink)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-171C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-3131 (${size} mm² Inline 12kV)`);
+              odRay = szNum <= 150 ? "20.2–29.5 mm" : "23.0–33.6 mm";
+              codePrys = `Prysmian Elaspeed™ EJ-1C-12`;
+            } else {
+              if (szNum <= 300) {
+                code3M = "3M Cold Shrink QS 2000E 93-AS700S-X-RPM (3-Core 12kV)";
+                od3M = "19.0–38.0 mm (Outer: 60–91 mm)";
+              } else {
+                code3M = "3M Cold Shrink QS 2000E 93-AS630S-1 (3-Core 12kV)";
+                od3M = "33.4–67.6 mm";
+              }
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJA-15kV-3C (${size} mm² Cold-Shrink)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-173C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-3331 (${size} mm² 3-Core 12kV)`);
+              odRay = "19.0–33.6 mm";
+              codePrys = `Prysmian Elaspeed™ EJ-3C-12`;
+            }
+          } else if (voltage === '24') {
+            if (core === '1') {
+              if (szNum <= 300) {
+                code3M = "3M Cold Shrink QS 2000E 93-AS620-1 (24 kV)";
+                od3M = "19.1–36.8 mm";
+              } else {
+                code3M = "3M Cold Shrink QS 2000E 93-AS630-1 (24 kV)";
+                od3M = "33.4–67.6 mm";
+              }
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJA-24kV-1C / CSJT-24D/1XU (${size} mm²)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-241C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-${szNum <= 150 ? '5121' : '5131'} (${size} mm² Inline 24kV)`);
+              odRay = szNum <= 150 ? "20.2–29.5 mm" : "23.0–33.6 mm";
+              codePrys = `Prysmian Elaspeed™ EJ-1C-24`;
+            } else {
+              if (szNum <= 300) {
+                code3M = "3M Cold Shrink QS 2000E 93-AS700S-X-RPM / 93-AS620S-1 (24 kV)";
+                od3M = "19.0–38.0 mm (Outer: 60–91 mm)";
+              } else {
+                code3M = "3M Cold Shrink QS 2000E 93-AS630S-1 (24 kV)";
+                od3M = "33.4–67.6 mm";
+              }
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJA-24kV-3C (${size} mm² Cold-Shrink)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-243C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-5331 (${size} mm² 3-Core 24kV)`);
+              odRay = "20.2–33.6 mm";
+              codePrys = `Prysmian Elaspeed™ EJ-3C-24`;
+            }
+          } else {
+            // 36 kV Class
+            if (core === '1') {
+              if (szNum <= 185) {
+                code3M = "3M Cold Shrink QS-III 5467A (35 kV / 250 kV BIL)";
+                od3M = "27.2–43.2 mm";
+              } else {
+                code3M = "3M Cold Shrink QS-III 5468A (35 kV / 250 kV BIL)";
+                od3M = "33.4–53.8 mm";
+              }
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJT-36D/1XU-1XU (${size} mm² Resin 36kV)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-361C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-6141 (${size} mm² Inline 36kV)`);
+              odRay = "25.7–38.0 mm";
+              codePrys = `Prysmian Elaspeed™ EJ-1C-36`;
+            } else {
+              code3M = `3M Cold Shrink QS-III 5467A-3C (35 kV 3-Core)`;
+              od3M = "27.2–43.2 mm per Core";
+              codeRay = rayTech === 'cold'
+                ? `Raychem CSJT-36D/3XU-3XU (${size} mm² Resin 36kV)`
+                : (rayTech === 'heat_hvot' ? `Raychem Rayfit-363C-${raySizeLetter} (Triple-Extruded)` : `Raychem MXSU-6341 (${size} mm² 3-Core 36kV)`);
+              odRay = "25.7–38.0 mm per Core";
+              codePrys = `Prysmian Elaspeed™ EJ-3C-36`;
+            }
+          }
+          code3MQT2 = `3M QS 2000E 93-AS${core === '3' ? '700S-X-RPM' : '620-1'}`;
+          tech3M = 'Integrated Cold Shrink Splice Body (Silicon 3-Layer) + Mechanical Shear Bolt / Crimp';
+          techRay = rayTech === 'cold'
+            ? 'Cold-Shrink Silicone Body + Integrated Neutral Sock / Polyurethane Resin (CSJT)'
+            : (rayTech === 'heat_hvot' ? 'Rayfit 3-Layer Triple-Extruded Body + Stress Control Patch' : 'MXSU Heat-Shrink Jointing System + Stress Relief Mastic (SRM)');
+          techPrys = 'Elaspeed™ Factory-Tested EPDM Slip-On / Cold-Shrink Joint Body';
+          odPrys = `Sesuai Spesifikasi Kabel XLPE ${size} mm²`;
+        } else {
+          // Transition Joint XLPE-PILC
+          const epkjVolt = voltage === '12' ? '17' : voltage;
+          if (core === '1') {
+            code3M = "3M Cold Shrink QS 2000E 94-FC630-1-SP (Transition Single Core)";
+            codeRay = `Raychem EPKJ ${epkjVolt} ${raySizeLetter} 1XU 1SB / RVS-1-${szNum > 150 ? '5141' : '5131'}`;
+            codePrys = `Prysmian Elaspeed™ Transition TJ-1C-${voltage}`;
+          } else {
+            code3M = "3M Cold Shrink QS 2000E 94-FV635-3-SP / 5520-3C-TR (Transition 3-Core)";
+            codeRay = `Raychem EPKJ ${epkjVolt} ${raySizeLetter} 3XU 3SB / RVS-3-${szNum > 150 ? '5341' : '5331'}`;
+            codePrys = `Prysmian Elaspeed™ Transition TJ-3C-${voltage}`;
+          }
+          code3MQT2 = "3M QS 2000E Transition Series";
+          od3M = `Sesuai Spesifikasi Kabel XLPE/PILC ${size} mm²`;
+          odRay = od3M;
+          odPrys = od3M;
+          tech3M = 'Oil-Resistant Mastic Barrier + Cold Shrink Transition Sleeve + Resin Protection';
+          techRay = 'EPKJ Oil-Barrier Sleeves + Conductive Breakout (Quasi-Polymeric PILC)';
+          techPrys = 'Elaspeed™ Oil-Barrier Transition Sleeve + EPDM Outer Body';
+        }
+
+        if (rayOpt === 'armour') codeRay += (category === 'joint_trans' && !codeRay.includes('-W') ? ' -W (+ Armour)' : ' (+ Armour Kit)');
+        if (rayOpt === 'shearbolt') codeRay += ' (+ Shear-Bolt BSM/BSSU)';
+        if (prysOpt === 'alsb') codePrys += ' (+ Shear-Bolt ALSB)';
+        if (prysOpt === 'armour') codePrys += ' (+ Armour Earth Kit)';
+        cutback = `${szNum > 120 ? '750' : '650'} mm`;
       }
 
-      document.getElementById('resKitCode').innerText = code3M;
-      document.getElementById('res3M').innerText = code3M;
-      const qt2El = document.getElementById('res3MQT2');
-      if (qt2El) qt2El.innerText = code3MQT2;
-      document.getElementById('resRaychem').innerText = codeRay;
-      document.getElementById('resPrysmian').innerText = codePrys;
-      document.getElementById('resOD').innerText = odDisp;
+      // Render Kartu Hasil Sesuai Maker yang Dipilih Pertama Kali
+      const makerMeta = {
+        '3m': {
+          banner: 'Rekomendasi Kode Kit Presisi — 3M Electrical',
+          primaryLbl: category.startsWith('term') ? '3M QT-III Cold Shrink' : '3M QS-III / QS 2000E',
+          primaryVal: code3M,
+          secondaryLbl: '3M QT-II Hybrid / Alternatif',
+          secondaryVal: code3MQT2,
+          od: od3M,
+          tech: tech3M,
+          crossRef: `Raychem: ${codeRay}\nPrysmian: ${codePrys}`
+        },
+        'raychem': {
+          banner: 'Rekomendasi Kode Kit Presisi — TE Connectivity / Raychem',
+          primaryLbl: 'Kit Utama Raychem',
+          primaryVal: codeRay,
+          secondaryLbl: 'Konfigurasi Sistem Raychem',
+          secondaryVal: `${rayTech === 'cold' ? 'Cold-Shrink' : (rayTech === 'heat_hvot' ? 'Heat-Shrink HVOT/Rayfit' : 'Heat-Shrink Standar')} · ${rayOpt === 'armour' ? 'Armoured DSTA/SWA' : (rayOpt === 'shearbolt' ? 'Shear-Bolt BSM/BSSU' : 'Copper Tape / Unarmoured')}`,
+          od: odRay,
+          tech: techRay,
+          crossRef: `3M: ${code3M}\nPrysmian: ${codePrys}`
+        },
+        'prysmian': {
+          banner: 'Rekomendasi Kode Kit Presisi — Prysmian Group',
+          primaryLbl: prysSeries === 'elaspeed' ? 'Prysmian Elaspeed™' : 'Prysmian ColdFit™',
+          primaryVal: codePrys,
+          secondaryLbl: 'Opsi Lug & Earthing',
+          secondaryVal: prysOpt === 'alsb' ? 'Mechanical Shear-Bolt Lug (ALSB)' : (prysOpt === 'armour' ? '+ Armour Earth Kit (DSTA/SWA)' : 'Standar (Tanpa Lug)'),
+          od: odPrys,
+          tech: techPrys,
+          crossRef: `3M: ${code3M}\nRaychem: ${codeRay}`
+        }
+      };
+
+      const active = makerMeta[maker] || makerMeta['3m'];
+      document.getElementById('resMakerLabel').innerText = active.banner;
+      document.getElementById('resKitCode').innerText = active.primaryVal;
+      document.getElementById('lblPrimary').innerText = active.primaryLbl;
+      document.getElementById('resPrimary').innerText = active.primaryVal;
+      document.getElementById('lblSecondary').innerText = active.secondaryLbl;
+      document.getElementById('resSecondary').innerText = active.secondaryVal;
+      document.getElementById('resOD').innerText = active.od;
       document.getElementById('resCutback').innerText = cutback;
-      document.getElementById('resTech').innerText = tech;
+      document.getElementById('resTech').innerText = active.tech;
+      document.getElementById('resCrossRef').innerText = active.crossRef;
     }
 
     function calculateCutback() {
